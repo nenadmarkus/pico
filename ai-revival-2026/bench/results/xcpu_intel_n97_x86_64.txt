@@ -1,0 +1,21 @@
+=== HOST: x86_64 Intel(R) N97 | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 ===
+--- FDDB Fold 1 (290 imgs, min=24, s=1.1, angles=1) ---
+orig           nimg=290 mp=43.18 avg=7004.16 ms (best=7002.05 ms) ms/img=24.152 MP/s=6.16 raw=4710 clus=618 hash=f33f548a7dfd2a7e
+exact_8w       nimg=290 mp=43.18 avg=1086.02 ms (best=1084.39 ms) ms/img=3.745 MP/s=39.76 raw=4710 clus=618 hash=f33f548a7dfd2a7e
+exact_4w       nimg=290 mp=43.18 avg=1439.67 ms (best=1436.94 ms) ms/img=4.964 MP/s=29.99 raw=4710 clus=618 hash=f33f548a7dfd2a7e
+core           nimg=290 mp=43.18 avg=927.92 ms (best=908.07 ms) ms/img=3.200 MP/s=46.53 raw=4159 clus=558 hash=1e8dec92ca49ed62
+core_nopyr     nimg=290 mp=43.18 avg=968.49 ms (best=963.55 ms) ms/img=3.340 MP/s=44.58 raw=4306 clus=569 hash=630e74a3f111ba86
+core_flip      nimg=290 mp=43.18 avg=1891.83 ms (best=1875.97 ms) ms/img=6.524 MP/s=22.82 raw=8224 clus=694 hash=80f878afbfbbc607
+--- 640x480 Upright (100 imgs, min=100, s=1.2, angles=1) ---
+orig           nimg=100 mp=30.72 avg=206.42 ms (best=206.25 ms) ms/img=2.064 MP/s=148.82 raw=463 clus=109 hash=18b564191a475a9d
+exact_8w       nimg=100 mp=30.72 avg=60.42 ms (best=60.11 ms) ms/img=0.604 MP/s=508.43 raw=463 clus=109 hash=18b564191a475a9d
+exact_4w       nimg=100 mp=30.72 avg=70.12 ms (best=69.66 ms) ms/img=0.701 MP/s=438.14 raw=463 clus=109 hash=18b564191a475a9d
+core           nimg=100 mp=30.72 avg=39.38 ms (best=39.17 ms) ms/img=0.394 MP/s=780.09 raw=373 clus=86 hash=6ad8d41958effb06
+core_nopyr     nimg=100 mp=30.72 avg=50.69 ms (best=50.28 ms) ms/img=0.507 MP/s=606.04 raw=396 clus=98 hash=7d9a0f32de358d43
+core_flip      nimg=100 mp=30.72 avg=77.12 ms (best=76.92 ms) ms/img=0.771 MP/s=398.35 raw=724 clus=99 hash=fe211478013bd0fb
+--- 640x480 Rot8 (100 imgs, min=100, s=1.2, angles=8) ---
+orig           nimg=100 mp=30.72 avg=1198.34 ms (best=1198.25 ms) ms/img=11.983 MP/s=25.64 raw=641 clus=174 hash=2bb1f98a95900b28
+exact_8w       nimg=100 mp=30.72 avg=362.16 ms (best=361.95 ms) ms/img=3.622 MP/s=84.83 raw=641 clus=174 hash=2bb1f98a95900b28
+exact_4w       nimg=100 mp=30.72 avg=416.31 ms (best=416.03 ms) ms/img=4.163 MP/s=73.79 raw=641 clus=174 hash=2bb1f98a95900b28
+core           nimg=100 mp=30.72 avg=227.79 ms (best=227.56 ms) ms/img=2.278 MP/s=134.86 raw=459 clus=117 hash=69cb37dfb2a16fd5
+core_nopyr     nimg=100 mp=30.72 avg=283.51 ms (best=282.78 ms) ms/img=2.835 MP/s=108.36 raw=510 clus=150 hash=a2915113449e5f37

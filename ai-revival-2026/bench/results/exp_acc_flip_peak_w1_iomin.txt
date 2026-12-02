@@ -1,0 +1,22 @@
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=0.90 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=8745.34 ms (find=8739.90 ms, cluster=5.43 ms) | 3.074 ms/img | 48.06 MP/s
+Eval:    365.26 ms | raw_dets=92448 | clustered_dets=8210 | peak_rss=418580 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   64.3976% |   42.4396% |   32.681
+      50 |   69.8511% |   46.0284% |   17.413
+     100 |   71.3595% |   47.0916% |   12.659
+     150 |   72.7519% |   48.0746% |    9.267
+     200 |   73.4674% |   48.6083% |    7.696
+     250 |   74.0282% |   49.0208% |    6.720
+     300 |   74.4924% |   49.3821% |    6.034
+     350 |   74.7631% |   49.5754% |    5.614
+     400 |   74.9178% |   49.7136% |    5.136
+     500 |   75.4013% |   50.0729% |    4.460
+    1000 |   76.7550% |   51.2114% |    2.618
+    4122 |   79.0563% |   53.2026% |      min (all dets)

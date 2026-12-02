@@ -25,6 +25,17 @@ Large, modern convolutional neural networks are suitable for such cases.
 
 However, **pico** can be used for simple object classes (e.g., faces or templates) when real-time performance is desired.
 
+## 2026 AI Revival (`ai-revival-2026/`)
+
+In 2026, **pico**'s pure-C runtime, clustering, cascade calibration, and trainer were systematically modernized in [`ai-revival-2026/`](ai-revival-2026/readme.md) with zero SIMD/assembly and zero extra runtime dependencies:
+
+* **Runtime speed & accuracy:** **7.7×** faster bit-exact pure-C11 runtime (`ai-revival-2026/core/picornt_exact.c`) and **8.5×** faster runtime with improved clustering and box pyramid (`ai-revival-2026/core/picornt.c`, **+8.1% @ 25 FP / +3.7% @ 50 FP** on full FDDB; verified across Apple Silicon `aarch64`, AMD Ryzen 9 5900X, and Intel N97).
+* **Fast modernized trainer:** `ai-revival-2026/trainer/picolrn_fast.c` trains **13.6× faster** than the 2013 `gen/picolrn.c` and adds LogitBoost, leaf regularization, zero-RAM horizontal flip augmentation, ignore-region support, and native soft-cascade calibration (pushing single-view FDDB to **75.67% Disc@400 / 50.93% Cont@400** when trained on Caltech + WIDER FACE).
+* **Full binary & ABI compatibility:** Both the new runtime (`ai-revival-2026/core/picornt.c`, `picornt_exact.c`) and the new trainer (`ai-revival-2026/trainer/picolrn_fast.c`) preserve **100% compatibility with the original 2013 `picornt.h` C API and v3 binary cascade format**—existing cascades such as `rnt/cascades/facefinder` work unchanged, and cascades trained with `picolrn_fast.c` also load in the original 2013 runtime.
+* **Production recommendation:** Use the new runtime (`ai-revival-2026/core/picornt.c`, or `picornt_exact.c` if bit-exact parity with 2013 is required) and the new fast trainer (`ai-revival-2026/trainer/picolrn_fast.c`) in production instead of the legacy 2013 implementations in `rnt/` and `gen/`.
+
+See [`ai-revival-2026/readme.md`](ai-revival-2026/readme.md) for the full process summary, benchmarks, and links to all experiment reports. *(Newly trained/recalibrated binary cascades will be added separately once Git LFS is configured.)*
+
 ## Detecting objects in images and videos
 
 The folder **rnt/** contains all the needed resources to perform object detection in images and video streams with pre-trained classification cascades.
