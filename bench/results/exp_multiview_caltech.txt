@@ -1,0 +1,191 @@
+=== CALTECH test_1000: facefinder (frontal only) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/bench/cascades/facefinder (239632 B) | Profile: none (0 B) | mode=0 ps=0.40
+Dataset: 1000 images (137.89 MP), preload=0.64 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=1
+Speed:   total=1290.19 ms (frontal=1289.46 ms, profile_LR=0.02 ms, cluster=0.71 ms)
+         1.290 ms/img | 106.88 MP/s | 88.19 Mwin/s | raw_dets=0 | clustered_dets=1647
+Memory:  peak_rss=138452 KB
+
+Operating Points (IoU >= 0.50, total_gt=1473, gt_s>=24=1385):
+   q_thr |     TP |     FP | Rec(all) | Rec(elg) |     Prec |      F1 | FP/img
+  -------+--------+--------+----------+----------+----------+---------+-------
+     0.0 |   1289 |    358 |   87.51% |   93.07% |   78.26% |  82.63% |  0.358
+     1.0 |   1284 |    240 |   87.17% |   92.71% |   84.25% |  85.69% |  0.240
+     2.0 |   1275 |    168 |   86.56% |   92.06% |   88.36% |  87.45% |  0.168
+     3.0 |   1256 |    120 |   85.27% |   90.69% |   91.28% |  88.17% |  0.120
+     5.0 |   1221 |     54 |   82.89% |   88.16% |   95.76% |  88.86% |  0.054
+     7.5 |   1186 |     38 |   80.52% |   85.63% |   96.90% |  87.95% |  0.038
+    10.0 |   1143 |     30 |   77.60% |   82.53% |   97.44% |  86.39% |  0.030
+    15.0 |   1069 |     27 |   72.57% |   77.18% |   97.54% |  83.22% |  0.027
+    25.0 |    963 |     18 |   65.38% |   69.53% |   98.17% |  78.48% |  0.018
+    50.0 |    706 |      8 |   47.93% |   50.97% |   98.88% |  64.56% |  0.008
+
+Accuracy Summary:
+  AP@0.50: 0.8603  (Rec@50FP=82.08%, Rec@100FP=84.86%, Rec@500FP=87.51%)
+  AP@0.30: 0.8719  (Rec@50FP=83.91%, Rec@100FP=86.08%, Rec@500FP=88.66%)
+
+=== CALTECH test_1000: facefinder + p4_prof_y28_sharp_t3 (ps=0.40) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/bench/cascades/facefinder (239632 B) | Profile: /work/exp/cascades/p4_prof_y28_sharp_t3.bin (259600 B) | mode=0 ps=0.40
+Dataset: 1000 images (137.89 MP), preload=0.28 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=1
+Speed:   total=2943.68 ms (frontal=1297.74 ms, profile_LR=1644.79 ms, cluster=1.15 ms)
+         2.944 ms/img | 46.84 MP/s | 38.65 Mwin/s | raw_dets=0 | clustered_dets=2328
+Memory:  peak_rss=138856 KB
+
+Operating Points (IoU >= 0.50, total_gt=1473, gt_s>=24=1385):
+   q_thr |     TP |     FP | Rec(all) | Rec(elg) |     Prec |      F1 | FP/img
+  -------+--------+--------+----------+----------+----------+---------+-------
+     0.0 |   1310 |   1018 |   88.93% |   94.58% |   56.27% |  68.93% |  1.018
+     1.0 |   1303 |    346 |   88.46% |   94.08% |   79.02% |  83.47% |  0.346
+     2.0 |   1291 |    216 |   87.64% |   93.21% |   85.67% |  86.64% |  0.216
+     3.0 |   1272 |    153 |   86.35% |   91.84% |   89.26% |  87.78% |  0.153
+     5.0 |   1240 |     78 |   84.18% |   89.53% |   94.08% |  88.86% |  0.078
+     7.5 |   1208 |     56 |   82.01% |   87.22% |   95.57% |  88.27% |  0.056
+    10.0 |   1163 |     49 |   78.95% |   83.97% |   95.96% |  86.63% |  0.049
+    15.0 |   1083 |     44 |   73.52% |   78.19% |   96.10% |  83.31% |  0.044
+    25.0 |    988 |     29 |   67.07% |   71.34% |   97.15% |  79.36% |  0.029
+    50.0 |    746 |     13 |   50.64% |   53.86% |   98.29% |  66.85% |  0.013
+
+Accuracy Summary:
+  AP@0.50: 0.8674  (Rec@50FP=80.31%, Rec@100FP=85.06%, Rec@500FP=88.53%)
+  AP@0.30: 0.8836  (Rec@50FP=81.19%, Rec@100FP=86.49%, Rec@500FP=89.95%)
+
+=== CALTECH test_1000: p3_clean_cw_t3 (frontal only) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/exp/cascades/p3_clean_cw_t3.bin (239632 B) | Profile: none (0 B) | mode=0 ps=0.40
+Dataset: 1000 images (137.89 MP), preload=0.28 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=1
+Speed:   total=1642.73 ms (frontal=1640.91 ms, profile_LR=0.02 ms, cluster=1.80 ms)
+         1.643 ms/img | 83.94 MP/s | 69.30 Mwin/s | raw_dets=0 | clustered_dets=1744
+Memory:  peak_rss=138768 KB
+
+Operating Points (IoU >= 0.50, total_gt=1473, gt_s>=24=1385):
+   q_thr |     TP |     FP | Rec(all) | Rec(elg) |     Prec |      F1 | FP/img
+  -------+--------+--------+----------+----------+----------+---------+-------
+     0.0 |   1286 |    458 |   87.30% |   92.85% |   73.74% |  79.95% |  0.458
+     1.0 |   1251 |    188 |   84.93% |   90.32% |   86.94% |  85.92% |  0.188
+     2.0 |   1216 |    111 |   82.55% |   87.80% |   91.64% |  86.86% |  0.111
+     3.0 |   1182 |     81 |   80.24% |   85.34% |   93.59% |  86.40% |  0.081
+     5.0 |   1146 |     58 |   77.80% |   82.74% |   95.18% |  85.62% |  0.058
+     7.5 |   1116 |     37 |   75.76% |   80.58% |   96.79% |  85.00% |  0.037
+    10.0 |   1070 |     35 |   72.64% |   77.26% |   96.83% |  83.01% |  0.035
+    15.0 |   1016 |     23 |   68.97% |   73.36% |   97.79% |  80.89% |  0.023
+    25.0 |    928 |     18 |   63.00% |   67.00% |   98.10% |  76.73% |  0.018
+    50.0 |    751 |     12 |   50.98% |   54.22% |   98.43% |  67.17% |  0.012
+
+Accuracy Summary:
+  AP@0.50: 0.8524  (Rec@50FP=77.33%, Rec@100FP=82.08%, Rec@500FP=87.30%)
+  AP@0.30: 0.8657  (Rec@50FP=78.41%, Rec@100FP=82.96%, Rec@500FP=88.59%)
+
+=== CALTECH test_1000: p3_clean_cw_t3 + p4_prof_y28_sharp_t3 (ps=0.40) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/exp/cascades/p3_clean_cw_t3.bin (239632 B) | Profile: /work/exp/cascades/p4_prof_y28_sharp_t3.bin (259600 B) | mode=0 ps=0.40
+Dataset: 1000 images (137.89 MP), preload=0.28 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=1
+Speed:   total=3294.38 ms (frontal=1635.85 ms, profile_LR=1656.24 ms, cluster=2.30 ms)
+         3.294 ms/img | 41.86 MP/s | 34.54 Mwin/s | raw_dets=0 | clustered_dets=2356
+Memory:  peak_rss=139044 KB
+
+Operating Points (IoU >= 0.50, total_gt=1473, gt_s>=24=1385):
+   q_thr |     TP |     FP | Rec(all) | Rec(elg) |     Prec |      F1 | FP/img
+  -------+--------+--------+----------+----------+----------+---------+-------
+     0.0 |   1295 |   1061 |   87.92% |   93.50% |   54.97% |  67.64% |  1.061
+     1.0 |   1261 |    286 |   85.61% |   91.05% |   81.51% |  83.51% |  0.286
+     2.0 |   1231 |    161 |   83.57% |   88.88% |   88.43% |  85.93% |  0.161
+     3.0 |   1200 |    115 |   81.47% |   86.64% |   91.25% |  86.08% |  0.115
+     5.0 |   1162 |     80 |   78.89% |   83.90% |   93.56% |  85.60% |  0.080
+     7.5 |   1133 |     55 |   76.92% |   81.81% |   95.37% |  85.16% |  0.055
+    10.0 |   1084 |     52 |   73.59% |   78.27% |   95.42% |  83.10% |  0.052
+    15.0 |   1028 |     40 |   69.79% |   74.22% |   96.25% |  80.91% |  0.040
+    25.0 |    939 |     29 |   63.75% |   67.80% |   97.00% |  76.94% |  0.029
+    50.0 |    763 |     15 |   51.80% |   55.09% |   98.07% |  67.79% |  0.015
+
+Accuracy Summary:
+  AP@0.50: 0.8503  (Rec@50FP=72.91%, Rec@100FP=81.06%, Rec@500FP=87.03%)
+  AP@0.30: 0.8666  (Rec@50FP=77.60%, Rec@100FP=81.94%, Rec@500FP=88.39%)
+
+=== CALTECH test_1000: p3_clean_cw (frontal only) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/exp/cascades/p3_clean_cw.bin (239632 B) | Profile: none (0 B) | mode=0 ps=0.40
+Dataset: 1000 images (137.89 MP), preload=0.34 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=1
+Speed:   total=2977.66 ms (frontal=2974.69 ms, profile_LR=0.03 ms, cluster=2.94 ms)
+         2.978 ms/img | 46.31 MP/s | 38.23 Mwin/s | raw_dets=0 | clustered_dets=2389
+Memory:  peak_rss=138420 KB
+
+Operating Points (IoU >= 0.50, total_gt=1473, gt_s>=24=1385):
+   q_thr |     TP |     FP | Rec(all) | Rec(elg) |     Prec |      F1 | FP/img
+  -------+--------+--------+----------+----------+----------+---------+-------
+     0.0 |   1329 |   1060 |   90.22% |   95.96% |   55.63% |  68.82% |  1.060
+     1.0 |   1300 |    379 |   88.26% |   93.86% |   77.43% |  82.49% |  0.379
+     2.0 |   1280 |    217 |   86.90% |   92.42% |   85.50% |  86.20% |  0.217
+     3.0 |   1258 |    152 |   85.40% |   90.83% |   89.22% |  87.27% |  0.152
+     5.0 |   1211 |    102 |   82.21% |   87.44% |   92.23% |  86.93% |  0.102
+     7.5 |   1177 |     73 |   79.90% |   84.98% |   94.16% |  86.45% |  0.073
+    10.0 |   1153 |     58 |   78.28% |   83.25% |   95.21% |  85.92% |  0.058
+    15.0 |   1107 |     44 |   75.15% |   79.93% |   96.18% |  84.38% |  0.044
+    25.0 |   1034 |     27 |   70.20% |   74.66% |   97.46% |  81.61% |  0.027
+    50.0 |    886 |     17 |   60.15% |   63.97% |   98.12% |  74.58% |  0.017
+
+Accuracy Summary:
+  AP@0.50: 0.8751  (Rec@50FP=77.73%, Rec@100FP=82.01%, Rec@500FP=89.14%)
+  AP@0.30: 0.8912  (Rec@50FP=78.89%, Rec@100FP=84.11%, Rec@500FP=90.70%)
+
+=== CALTECH test_1000: p3_clean_cw + p4_prof_y28_sharp_t2 (ps=0.40) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/exp/cascades/p3_clean_cw.bin (239632 B) | Profile: /work/exp/cascades/p4_prof_y28_sharp_t2.bin (259600 B) | mode=0 ps=0.40
+Dataset: 1000 images (137.89 MP), preload=0.29 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=1
+Speed:   total=5348.09 ms (frontal=2949.13 ms, profile_LR=2394.92 ms, cluster=4.04 ms)
+         5.348 ms/img | 25.78 MP/s | 21.28 Mwin/s | raw_dets=0 | clustered_dets=3686
+Memory:  peak_rss=139040 KB
+
+Operating Points (IoU >= 0.50, total_gt=1473, gt_s>=24=1385):
+   q_thr |     TP |     FP | Rec(all) | Rec(elg) |     Prec |      F1 | FP/img
+  -------+--------+--------+----------+----------+----------+---------+-------
+     0.0 |   1334 |   2352 |   90.56% |   96.32% |   36.19% |  51.72% |  2.352
+     1.0 |   1307 |    602 |   88.73% |   94.37% |   68.47% |  77.29% |  0.602
+     2.0 |   1285 |    318 |   87.24% |   92.78% |   80.16% |  83.55% |  0.318
+     3.0 |   1265 |    212 |   85.88% |   91.34% |   85.65% |  85.76% |  0.212
+     5.0 |   1227 |    139 |   83.30% |   88.59% |   89.82% |  86.44% |  0.139
+     7.5 |   1192 |     97 |   80.92% |   86.06% |   92.47% |  86.31% |  0.097
+    10.0 |   1170 |     84 |   79.43% |   84.48% |   93.30% |  85.81% |  0.084
+    15.0 |   1128 |     60 |   76.58% |   81.44% |   94.95% |  84.78% |  0.060
+    25.0 |   1049 |     45 |   71.22% |   75.74% |   95.89% |  81.73% |  0.045
+    50.0 |    902 |     24 |   61.24% |   65.13% |   97.41% |  75.20% |  0.024
+
+Accuracy Summary:
+  AP@0.50: 0.8695  (Rec@50FP=73.86%, Rec@100FP=81.13%, Rec@500FP=88.39%)
+  AP@0.30: 0.8901  (Rec@50FP=76.37%, Rec@100FP=82.42%, Rec@500FP=90.09%)
+
+=== 640x480 SPEED (caltech_speed_100, min=100, s=1.1, repeats=5) ===
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/bench/cascades/facefinder (239632 B) | Profile: none (0 B) | mode=0 ps=0.40
+Dataset: 100 images (30.72 MP), preload=0.11 s [resized 640x480]
+Params:  minsize=100.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=5
+Speed:   total=23.47 ms (frontal=23.45 ms, profile_LR=0.00 ms, cluster=0.02 ms)
+         0.235 ms/img | 1308.98 MP/s | 38.40 Mwin/s | raw_dets=0 | clustered_dets=95
+Memory:  peak_rss=34328 KB
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/bench/cascades/facefinder (239632 B) | Profile: /work/exp/cascades/p4_prof_y28_sharp_t3.bin (259600 B) | mode=0 ps=0.40
+Dataset: 100 images (30.72 MP), preload=0.08 s [resized 640x480]
+Params:  minsize=100.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=5
+Speed:   total=49.77 ms (frontal=23.97 ms, profile_LR=25.74 ms, cluster=0.06 ms)
+         0.498 ms/img | 617.24 MP/s | 18.12 Mwin/s | raw_dets=0 | clustered_dets=164
+Memory:  peak_rss=34716 KB
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/exp/cascades/p3_clean_cw_t3.bin (239632 B) | Profile: /work/exp/cascades/p4_prof_y28_sharp_t3.bin (259600 B) | mode=0 ps=0.40
+Dataset: 100 images (30.72 MP), preload=0.08 s [resized 640x480]
+Params:  minsize=100.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=5
+Speed:   total=57.28 ms (frontal=31.84 ms, profile_LR=25.32 ms, cluster=0.12 ms)
+         0.573 ms/img | 536.28 MP/s | 15.75 Mwin/s | raw_dets=0 | clustered_dets=176
+Memory:  peak_rss=34700 KB
+=== PICO BENCHMARK (MULTI-VIEW) ===
+Frontal: /work/exp/cascades/p3_clean_cw.bin (239632 B) | Profile: /work/exp/cascades/p4_prof_y28_sharp_t2.bin (259600 B) | mode=0 ps=0.40
+Dataset: 100 images (30.72 MP), preload=0.08 s [resized 640x480]
+Params:  minsize=100.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 cluster=1 repeats=5
+Speed:   total=92.61 ms (frontal=52.75 ms, profile_LR=39.62 ms, cluster=0.25 ms)
+         0.926 ms/img | 331.70 MP/s | 9.75 Mwin/s | raw_dets=0 | clustered_dets=246
+Memory:  peak_rss=34776 KB

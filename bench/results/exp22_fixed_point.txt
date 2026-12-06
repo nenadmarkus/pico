@@ -1,0 +1,255 @@
+================================================================================
+EXP 2.2 FIXED-POINT BENCHMARK (Round 2 — Clean Branchless Integer ARM64 NEON)
+fp32 (240 KB) vs int16 Q12 (180 KB, -25.0%) vs int8 (150 KB, -37.5%)
+================================================================================
+
+=== SECTION 1: facefinder (default soft-exit, PICO_SOFT_BIAS=0.0) — FULL 10-FOLD FDDB ===
+--- FDDB [bench/cascades/facefinder] ---
+  PureC: Speed:   total=3771.60 ms (find=3769.59 ms, cluster=2.01 ms) | 1.326 ms/img | 111.43 MP/s
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=3317.48 ms (find=3315.48 ms, cluster=2.00 ms) | 1.166 ms/img | 126.68 MP/s
+      25 |   63.5274% |   41.7162% |   16.230
+      50 |   67.4531% |   44.3126% |   10.135
+     100 |   69.3870% |   45.6549% |    6.948
+     400 |   72.2878% |   47.9715% |    3.176
+    1000 |   74.3763% |   49.6183% |    1.125
+--- FDDB [exp/cascades/ff_q16.bin] ---
+  PureC: Speed:   total=3697.27 ms (find=3695.30 ms, cluster=1.97 ms) | 1.300 ms/img | 113.67 MP/s
+Cascade: exp/cascades/ff_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=3266.28 ms (find=3264.26 ms, cluster=2.01 ms) | 1.148 ms/img | 128.67 MP/s
+      25 |   63.5274% |   41.7159% |   16.231
+      50 |   67.4531% |   44.3124% |   10.135
+     100 |   69.3483% |   45.6383% |    6.979
+     400 |   72.2878% |   47.9717% |    3.177
+    1000 |   74.3763% |   49.6184% |    1.125
+--- FDDB [exp/cascades/ff_q8.bin] ---
+  PureC: Speed:   total=3673.48 ms (find=3671.52 ms, cluster=1.96 ms) | 1.291 ms/img | 114.40 MP/s
+Cascade: exp/cascades/ff_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=3203.09 ms (find=3201.10 ms, cluster=1.99 ms) | 1.126 ms/img | 131.20 MP/s
+      25 |   63.5660% |   41.7394% |   16.142
+      50 |   67.3564% |   44.2564% |   10.205
+     100 |   69.3676% |   45.6500% |    6.898
+     400 |   72.3264% |   47.9841% |    3.181
+    1000 |   74.3377% |   49.5739% |    1.126
+
+=== SECTION 2: facefinder, ff_a1, rf_p5fast, rf_p3 (literal thresholds, -DPICO_SOFT_BIAS=-15.0) — FULL 10-FOLD FDDB ===
+--- FDDB-nosoft [bench/cascades/facefinder] ---
+  PureC: Speed:   total=4295.50 ms (find=4293.27 ms, cluster=2.23 ms) | 1.510 ms/img | 97.84 MP/s
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=3788.38 ms (find=3786.12 ms, cluster=2.26 ms) | 1.332 ms/img | 110.93 MP/s
+      25 |   63.8755% |   41.9593% |   16.331
+      50 |   67.5305% |   44.3792% |   10.356
+     100 |   69.5997% |   45.8279% |    7.117
+     400 |   72.6552% |   48.1630% |    3.243
+    1000 |   74.7244% |   49.8103% |    1.314
+--- FDDB-nosoft [exp/cascades/ff_q16.bin] ---
+  PureC: Speed:   total=4265.08 ms (find=4262.76 ms, cluster=2.31 ms) | 1.499 ms/img | 98.54 MP/s
+Cascade: exp/cascades/ff_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=3726.56 ms (find=3724.29 ms, cluster=2.27 ms) | 1.310 ms/img | 112.77 MP/s
+      25 |   63.8755% |   41.9594% |   16.337
+      50 |   67.5305% |   44.3792% |   10.359
+     100 |   69.6190% |   45.8424% |    7.105
+     400 |   72.6552% |   48.1631% |    3.243
+    1000 |   74.7244% |   49.8107% |    1.314
+--- FDDB-nosoft [exp/cascades/ff_q8.bin] ---
+  PureC: Speed:   total=4220.19 ms (find=4217.95 ms, cluster=2.24 ms) | 1.483 ms/img | 99.58 MP/s
+Cascade: exp/cascades/ff_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=3662.68 ms (find=3660.44 ms, cluster=2.24 ms) | 1.287 ms/img | 114.74 MP/s
+      25 |   63.8948% |   41.9739% |   16.189
+      50 |   67.4918% |   44.3558% |   10.409
+     100 |   69.5223% |   45.7814% |    7.142
+     400 |   72.6745% |   48.1695% |    3.228
+    1000 |   74.6857% |   49.7789% |    1.307
+--- FDDB-nosoft [exp/cascades/ff_a1_q01_m00.bin] ---
+  PureC: Speed:   total=3433.16 ms (find=3431.05 ms, cluster=2.10 ms) | 1.207 ms/img | 122.41 MP/s
+Cascade: exp/cascades/ff_a1_q01_m00.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=3043.03 ms (find=3040.94 ms, cluster=2.09 ms) | 1.070 ms/img | 138.11 MP/s
+      25 |   63.5660% |   41.7503% |   16.268
+      50 |   67.4724% |   44.3336% |   10.094
+     100 |   69.3096% |   45.6233% |    7.042
+     400 |   72.3458% |   48.0136% |    3.163
+    1000 |   74.4924% |   49.7200% |    1.153
+--- FDDB-nosoft [exp/cascades/ff_a1_q16.bin] ---
+  PureC: Speed:   total=3390.47 ms (find=3388.39 ms, cluster=2.08 ms) | 1.192 ms/img | 123.95 MP/s
+Cascade: exp/cascades/ff_a1_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=3013.41 ms (find=3011.29 ms, cluster=2.12 ms) | 1.059 ms/img | 139.46 MP/s
+      25 |   63.5660% |   41.7496% |   16.272
+      50 |   67.4724% |   44.3329% |   10.094
+     100 |   69.3096% |   45.6225% |    7.044
+     400 |   72.3458% |   48.0137% |    3.163
+    1000 |   74.4924% |   49.7202% |    1.153
+--- FDDB-nosoft [exp/cascades/ff_a1_q8.bin] ---
+  PureC: Speed:   total=3363.03 ms (find=3360.95 ms, cluster=2.08 ms) | 1.182 ms/img | 124.96 MP/s
+Cascade: exp/cascades/ff_a1_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=3028.24 ms (find=3026.15 ms, cluster=2.09 ms) | 1.064 ms/img | 138.78 MP/s
+      25 |   63.4500% |   41.6775% |   16.276
+      50 |   67.2791% |   44.2295% |   10.409
+     100 |   69.2129% |   45.5872% |    7.071
+     400 |   72.3458% |   48.0183% |    3.165
+    1000 |   74.4730% |   49.7148% |    1.165
+--- FDDB-nosoft [exp/cascades/rf_p5fast_tree_then_leaf.bin] ---
+  PureC: Speed:   total=5443.08 ms (find=5439.37 ms, cluster=3.72 ms) | 1.913 ms/img | 77.21 MP/s
+Cascade: exp/cascades/rf_p5fast_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=4889.31 ms (find=4885.59 ms, cluster=3.72 ms) | 1.719 ms/img | 85.95 MP/s
+      25 |   68.0719% |   45.2204% |    5.803
+      50 |   69.7931% |   46.3944% |    4.286
+     100 |   72.5585% |   48.2287% |    2.862
+     400 |   76.0008% |   50.6604% |    1.013
+    1000 |   77.7606% |   52.0459% |    0.185
+--- FDDB-nosoft [exp/cascades/rf_p5fast_q16.bin] ---
+  PureC: Speed:   total=5403.99 ms (find=5400.28 ms, cluster=3.71 ms) | 1.899 ms/img | 77.77 MP/s
+Cascade: exp/cascades/rf_p5fast_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=4960.79 ms (find=4957.08 ms, cluster=3.71 ms) | 1.744 ms/img | 84.72 MP/s
+      25 |   68.0526% |   45.2087% |    5.804
+      50 |   69.7931% |   46.3951% |    4.288
+     100 |   72.5585% |   48.2295% |    2.862
+     400 |   76.0008% |   50.6615% |    1.014
+    1000 |   77.7606% |   52.0469% |    0.185
+--- FDDB-nosoft [exp/cascades/rf_p5fast_q8.bin] ---
+  PureC: Speed:   total=5525.05 ms (find=5521.32 ms, cluster=3.74 ms) | 1.942 ms/img | 76.06 MP/s
+Cascade: exp/cascades/rf_p5fast_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=4745.32 ms (find=4741.58 ms, cluster=3.73 ms) | 1.668 ms/img | 88.56 MP/s
+      25 |   67.8592% |   45.0867% |    5.921
+      50 |   69.5997% |   46.2821% |    4.307
+     100 |   72.4425% |   48.1640% |    2.843
+     400 |   75.9234% |   50.6371% |    1.014
+    1000 |   77.6832% |   52.0103% |    0.176
+--- FDDB-nosoft [exp/cascades/rf_p3_tree_then_leaf.bin] ---
+  PureC: Speed:   total=9610.70 ms (find=9603.00 ms, cluster=7.69 ms) | 3.378 ms/img | 43.73 MP/s
+Cascade: exp/cascades/rf_p3_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=8560.21 ms (find=8552.58 ms, cluster=7.64 ms) | 3.009 ms/img | 49.09 MP/s
+      25 |   66.7182% |   44.5795% |   15.711
+      50 |   70.8567% |   47.3776% |    9.824
+     100 |   73.1193% |   48.8978% |    6.869
+     400 |   77.4705% |   51.9710% |    2.663
+    1000 |   79.3270% |   53.3756% |    1.327
+--- FDDB-nosoft [exp/cascades/rf_p3_q16.bin] ---
+  PureC: Speed:   total=9727.24 ms (find=9719.53 ms, cluster=7.70 ms) | 3.419 ms/img | 43.20 MP/s
+Cascade: exp/cascades/rf_p3_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=8417.86 ms (find=8410.08 ms, cluster=7.78 ms) | 2.959 ms/img | 49.92 MP/s
+      25 |   66.7376% |   44.5956% |   15.678
+      50 |   70.8567% |   47.3810% |    9.823
+     100 |   73.1193% |   48.9023% |    6.864
+     400 |   77.4705% |   51.9753% |    2.662
+    1000 |   79.3464% |   53.3909% |    1.324
+--- FDDB-nosoft [exp/cascades/rf_p3_q8.bin] ---
+  PureC: Speed:   total=9506.07 ms (find=9498.45 ms, cluster=7.62 ms) | 3.341 ms/img | 44.21 MP/s
+Cascade: exp/cascades/rf_p3_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=8117.95 ms (find=8110.25 ms, cluster=7.70 ms) | 2.853 ms/img | 51.77 MP/s
+      25 |   66.6215% |   44.5386% |   15.803
+      50 |   70.4313% |   47.1009% |   10.142
+     100 |   73.0226% |   48.8546% |    6.945
+     400 |   77.3738% |   51.9464% |    2.677
+    1000 |   79.2497% |   53.3586% |    1.320
+
+
+=== SECTION 3: CALTECH test_1000 (min=24, s=1.1, default soft-exit, PureC & NEON) ===
+--- test_1000 [bench/cascades/facefinder] ---
+  PureC: Speed:   total=1283.17 ms (find=1282.48 ms, cluster=0.69 ms)
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1136.08 ms (find=1135.36 ms, cluster=0.72 ms)
+  AP@0.50: 0.8603  (Rec@50FP=82.08%, Rec@100FP=84.86%, Rec@500FP=87.51%)
+  AP@0.30: 0.8719  (Rec@50FP=83.91%, Rec@100FP=86.08%, Rec@500FP=88.66%)
+--- test_1000 [exp/cascades/ff_q16.bin] ---
+  PureC: Speed:   total=1272.37 ms (find=1271.67 ms, cluster=0.70 ms)
+Cascade: exp/cascades/ff_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=1119.22 ms (find=1118.53 ms, cluster=0.69 ms)
+  AP@0.50: 0.8603  (Rec@50FP=82.15%, Rec@100FP=84.86%, Rec@500FP=87.51%)
+  AP@0.30: 0.8719  (Rec@50FP=83.91%, Rec@100FP=86.08%, Rec@500FP=88.66%)
+--- test_1000 [exp/cascades/ff_q8.bin] ---
+  PureC: Speed:   total=1264.57 ms (find=1263.86 ms, cluster=0.71 ms)
+Cascade: exp/cascades/ff_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=1094.62 ms (find=1093.93 ms, cluster=0.69 ms)
+  AP@0.50: 0.8591  (Rec@50FP=82.21%, Rec@100FP=84.86%, Rec@500FP=87.37%)
+  AP@0.30: 0.8707  (Rec@50FP=83.84%, Rec@100FP=86.15%, Rec@500FP=88.53%)
+--- test_1000 [exp/cascades/rf_p5fast_tree_then_leaf.bin] ---
+  PureC: Speed:   total=1775.89 ms (find=1774.63 ms, cluster=1.26 ms)
+Cascade: exp/cascades/rf_p5fast_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1597.99 ms (find=1596.72 ms, cluster=1.27 ms)
+  AP@0.50: 0.8570  (Rec@50FP=80.72%, Rec@100FP=84.18%, Rec@500FP=87.37%)
+  AP@0.30: 0.8671  (Rec@50FP=81.60%, Rec@100FP=85.00%, Rec@500FP=88.39%)
+--- test_1000 [exp/cascades/rf_p5fast_q16.bin] ---
+  PureC: Speed:   total=1755.72 ms (find=1754.45 ms, cluster=1.27 ms)
+Cascade: exp/cascades/rf_p5fast_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=1558.43 ms (find=1557.16 ms, cluster=1.27 ms)
+  AP@0.50: 0.8570  (Rec@50FP=80.72%, Rec@100FP=84.18%, Rec@500FP=87.37%)
+  AP@0.30: 0.8671  (Rec@50FP=81.60%, Rec@100FP=85.00%, Rec@500FP=88.39%)
+--- test_1000 [exp/cascades/rf_p5fast_q8.bin] ---
+  PureC: Speed:   total=1756.37 ms (find=1755.12 ms, cluster=1.25 ms)
+Cascade: exp/cascades/rf_p5fast_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=1525.04 ms (find=1523.78 ms, cluster=1.26 ms)
+  AP@0.50: 0.8547  (Rec@50FP=80.58%, Rec@100FP=84.18%, Rec@500FP=87.10%)
+  AP@0.30: 0.8648  (Rec@50FP=81.67%, Rec@100FP=85.00%, Rec@500FP=88.12%)
+--- test_1000 [exp/cascades/rf_p3_tree_then_leaf.bin] ---
+  PureC: Speed:   total=2991.69 ms (find=2989.37 ms, cluster=2.33 ms)
+Cascade: exp/cascades/rf_p3_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=2643.81 ms (find=2641.48 ms, cluster=2.33 ms)
+  AP@0.50: 0.8899  (Rec@50FP=79.36%, Rec@100FP=85.13%, Rec@500FP=90.36%)
+  AP@0.30: 0.8998  (Rec@50FP=80.58%, Rec@100FP=86.01%, Rec@500FP=91.24%)
+--- test_1000 [exp/cascades/rf_p3_q16.bin] ---
+  PureC: Speed:   total=2963.78 ms (find=2961.44 ms, cluster=2.35 ms)
+Cascade: exp/cascades/rf_p3_q16.bin (179736 bytes, tdepth=6, ntrees=468)
+Speed:   total=2583.52 ms (find=2581.18 ms, cluster=2.34 ms)
+  AP@0.50: 0.8893  (Rec@50FP=79.43%, Rec@100FP=85.06%, Rec@500FP=90.29%)
+  AP@0.30: 0.8998  (Rec@50FP=80.58%, Rec@100FP=85.95%, Rec@500FP=91.24%)
+--- test_1000 [exp/cascades/rf_p3_q8.bin] ---
+  PureC: Speed:   total=2965.15 ms (find=2962.83 ms, cluster=2.33 ms)
+Cascade: exp/cascades/rf_p3_q8.bin (149784 bytes, tdepth=6, ntrees=468)
+Speed:   total=2535.24 ms (find=2532.93 ms, cluster=2.32 ms)
+  AP@0.50: 0.8880  (Rec@50FP=79.23%, Rec@100FP=84.86%, Rec@500FP=90.36%)
+  AP@0.30: 0.8985  (Rec@50FP=80.38%, Rec@100FP=85.95%, Rec@500FP=91.31%)
+
+
+=== SECTION 4: 640x480 SPEED (min=100, s=1.2, stride=0.1, repeats=20 up / 10 rot8, 50 imgs) ===
+--- 640x480 [bench/cascades/facefinder] ---
+  Up   PureC: 2445.57 MP/s | 42.04 Mwin/s | raw_dets=205 | clustered_dets=43
+  Up   NEON : 2640.01 MP/s | 45.38 Mwin/s | raw_dets=205 | clustered_dets=43
+  Rot8 PureC: 430.53 MP/s | 59.19 Mwin/s | raw_dets=258 | clustered_dets=62
+  Rot8 NEON : 473.67 MP/s | 65.12 Mwin/s | raw_dets=258 | clustered_dets=62
+--- 640x480 [exp/cascades/ff_q16.bin] ---
+  Up   PureC: 2386.83 MP/s | 41.03 Mwin/s | raw_dets=205 | clustered_dets=43
+  Up   NEON : 2666.91 MP/s | 45.85 Mwin/s | raw_dets=205 | clustered_dets=43
+  Rot8 PureC: 431.47 MP/s | 59.31 Mwin/s | raw_dets=258 | clustered_dets=62
+  Rot8 NEON : 481.56 MP/s | 66.20 Mwin/s | raw_dets=258 | clustered_dets=62
+--- 640x480 [exp/cascades/ff_q8.bin] ---
+  Up   PureC: 2429.43 MP/s | 41.76 Mwin/s | raw_dets=204 | clustered_dets=43
+  Up   NEON : 2719.85 MP/s | 46.76 Mwin/s | raw_dets=204 | clustered_dets=43
+  Rot8 PureC: 430.89 MP/s | 59.23 Mwin/s | raw_dets=257 | clustered_dets=62
+  Rot8 NEON : 484.85 MP/s | 66.66 Mwin/s | raw_dets=257 | clustered_dets=62
+--- 640x480 [exp/cascades/rf_p5fast_tree_then_leaf.bin] ---
+  Up   PureC: 1822.82 MP/s | 31.34 Mwin/s | raw_dets=466 | clustered_dets=58
+  Up   NEON : 2038.06 MP/s | 35.05 Mwin/s | raw_dets=466 | clustered_dets=58
+  Rot8 PureC: 296.77 MP/s | 40.82 Mwin/s | raw_dets=940 | clustered_dets=175
+  Rot8 NEON : 333.18 MP/s | 45.84 Mwin/s | raw_dets=940 | clustered_dets=175
+--- 640x480 [exp/cascades/rf_p5fast_q16.bin] ---
+  Up   PureC: 1793.90 MP/s | 30.85 Mwin/s | raw_dets=466 | clustered_dets=58
+  Up   NEON : 2073.57 MP/s | 35.66 Mwin/s | raw_dets=466 | clustered_dets=58
+  Rot8 PureC: 297.86 MP/s | 40.97 Mwin/s | raw_dets=939 | clustered_dets=175
+  Rot8 NEON : 336.40 MP/s | 46.28 Mwin/s | raw_dets=939 | clustered_dets=175
+--- 640x480 [exp/cascades/rf_p5fast_q8.bin] ---
+  Up   PureC: 1839.32 MP/s | 31.62 Mwin/s | raw_dets=467 | clustered_dets=59
+  Up   NEON : 2092.82 MP/s | 35.99 Mwin/s | raw_dets=467 | clustered_dets=59
+  Rot8 PureC: 300.32 MP/s | 41.31 Mwin/s | raw_dets=935 | clustered_dets=175
+  Rot8 NEON : 340.73 MP/s | 46.88 Mwin/s | raw_dets=935 | clustered_dets=175
+--- 640x480 [exp/cascades/rf_p3_tree_then_leaf.bin] ---
+  Up   PureC: 1118.16 MP/s | 19.23 Mwin/s | raw_dets=895 | clustered_dets=81
+  Up   NEON : 1252.28 MP/s | 21.54 Mwin/s | raw_dets=895 | clustered_dets=81
+  Rot8 PureC: 174.07 MP/s | 23.96 Mwin/s | raw_dets=1967 | clustered_dets=286
+  Rot8 NEON : 202.67 MP/s | 27.90 Mwin/s | raw_dets=1967 | clustered_dets=286
+--- 640x480 [exp/cascades/rf_p3_q16.bin] ---
+  Up   PureC: 1126.75 MP/s | 19.38 Mwin/s | raw_dets=894 | clustered_dets=80
+  Up   NEON : 1206.57 MP/s | 20.75 Mwin/s | raw_dets=894 | clustered_dets=80
+  Rot8 PureC: 180.38 MP/s | 24.83 Mwin/s | raw_dets=1965 | clustered_dets=285
+  Rot8 NEON : 207.23 MP/s | 28.53 Mwin/s | raw_dets=1965 | clustered_dets=285
+--- 640x480 [exp/cascades/rf_p3_q8.bin] ---
+  Up   PureC: 1091.27 MP/s | 18.77 Mwin/s | raw_dets=892 | clustered_dets=81
+  Up   NEON : 1292.05 MP/s | 22.23 Mwin/s | raw_dets=892 | clustered_dets=81
+  Rot8 PureC: 174.12 MP/s | 23.97 Mwin/s | raw_dets=1961 | clustered_dets=285
+  Rot8 NEON : 202.30 MP/s | 27.86 Mwin/s | raw_dets=1961 | clustered_dets=285
+
+=== SECTION 5: HOT-LOOP DISASSEMBLY CHECK (Zero FPU ops in apply_precomp_tree_q16/q8) ===
+f32_simd.o apply_precomp_tree FP instructions: 58
+q_pure.o apply_precomp_tree_q16 FP instructions: 0
+q_pure.o apply_precomp_tree_q8 FP instructions: 0
+q_simd.o apply_precomp_tree_q16 FP instructions: 0
+q_simd.o apply_precomp_tree_q8 FP instructions: 0

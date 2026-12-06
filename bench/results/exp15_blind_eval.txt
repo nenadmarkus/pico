@@ -1,0 +1,488 @@
+================================================================================
+EXP 1.5 STRICTLY BLIND EVALUATION — CURRICULUM, WIDER TILES, 768 TREES & PROFILE REFIT
+================================================================================
+
+=== SECTION 1: SINGLE-VIEW FULL 10-FOLD FDDB (min=24, s=1.1, rect, nosoft) ===
+
+--- FDDB [facefinder_2013] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.77 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=3800.81 ms (find=3798.52 ms, cluster=2.29 ms) | 1.336 ms/img | 110.57 MP/s
+Eval:    285.94 ms | raw_dets=44540 | clustered_dets=6221 | peak_rss=418224 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   63.8755% |   41.9593% |   16.331
+      50 |   67.5305% |   44.3792% |   10.356
+     100 |   69.5997% |   45.8279% |    7.117
+     150 |   70.8180% |   46.6955% |    5.750
+     200 |   71.4369% |   47.1545% |    4.998
+     250 |   71.7656% |   47.4475% |    4.473
+     300 |   72.2104% |   47.7881% |    3.894
+     350 |   72.5198% |   48.0272% |    3.523
+     400 |   72.6552% |   48.1630% |    3.243
+     500 |   73.1387% |   48.5431% |    2.784
+    1000 |   74.7244% |   49.8103% |    1.314
+    2288 |   76.0588% |   50.9326% |      min (all dets)
+  [facefinder_2013] PureC: Speed:   total=4303.23 ms (find=4300.96 ms, cluster=2.27 ms) | 1.513 ms/img | 97.66 MP/s
+
+--- FDDB [rf_p5fast_d6_468] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: exp/cascades/rf_p5fast_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.16 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=4883.44 ms (find=4879.74 ms, cluster=3.70 ms) | 1.716 ms/img | 86.06 MP/s
+Eval:    254.99 ms | raw_dets=71336 | clustered_dets=5394 | peak_rss=418108 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   68.0719% |   45.2204% |    5.803
+      50 |   69.7931% |   46.3944% |    4.286
+     100 |   72.5585% |   48.2287% |    2.862
+     150 |   73.8542% |   49.1206% |    2.179
+     200 |   74.3763% |   49.5096% |    1.909
+     250 |   74.8211% |   49.8323% |    1.588
+     300 |   75.2466% |   50.1315% |    1.357
+     350 |   75.7494% |   50.4609% |    1.148
+     400 |   76.0008% |   50.6604% |    1.013
+     500 |   76.5229% |   51.0554% |    0.782
+    1000 |   77.7606% |   52.0459% |    0.185
+    1338 |   78.4374% |   52.5393% |      min (all dets)
+  [rf_p5fast_d6_468] PureC: Speed:   total=5452.40 ms (find=5448.66 ms, cluster=3.74 ms) | 1.916 ms/img | 77.08 MP/s
+
+--- FDDB [rf_p3_d6_468] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: exp/cascades/rf_p3_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.04 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=8502.75 ms (find=8495.11 ms, cluster=7.64 ms) | 2.989 ms/img | 49.43 MP/s
+Eval:    379.57 ms | raw_dets=126790 | clustered_dets=9015 | peak_rss=418364 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   66.7182% |   44.5795% |   15.711
+      50 |   70.8567% |   47.3776% |    9.824
+     100 |   73.1193% |   48.8978% |    6.869
+     150 |   74.4924% |   49.8737% |    5.446
+     200 |   75.3239% |   50.4308% |    4.502
+     250 |   76.1555% |   51.0007% |    3.719
+     300 |   76.7743% |   51.4620% |    3.164
+     350 |   77.1031% |   51.7153% |    2.888
+     400 |   77.4705% |   51.9710% |    2.663
+     500 |   77.9733% |   52.3384% |    2.282
+    1000 |   79.3270% |   53.3756% |    1.327
+    4774 |   82.0151% |   55.6773% |      min (all dets)
+  [rf_p3_d6_468] PureC: Speed:   total=9629.22 ms (find=9621.50 ms, cluster=7.72 ms) | 3.385 ms/img | 43.64 MP/s
+
+--- FDDB [p7_d6_468_curr_raw] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: exp/cascades/p7_d6_468_curr.bin (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.08 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=11090.95 ms (find=11052.53 ms, cluster=38.42 ms) | 3.898 ms/img | 37.89 MP/s
+Eval:    1262.42 ms | raw_dets=298188 | clustered_dets=39882 | peak_rss=420404 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   54.0708% |   36.4390% |  101.400
+      50 |   59.2342% |   39.9521% |   81.067
+     100 |   63.6627% |   42.9787% |   61.945
+     150 |   67.0470% |   45.3066% |   50.071
+     200 |   69.4643% |   46.9360% |   41.715
+     250 |   70.7407% |   47.8198% |   37.056
+     300 |   71.5336% |   48.3826% |   34.649
+     350 |   72.5972% |   49.1323% |   30.900
+     400 |   73.4287% |   49.7024% |   28.620
+     500 |   74.5117% |   50.4413% |   25.123
+    1000 |   77.7799% |   52.7458% |   16.063
+   35385 |   86.9658% |   60.4358% |      min (all dets)
+  [p7_d6_468_curr_raw] PureC: Speed:   total=12447.75 ms (find=12409.14 ms, cluster=38.61 ms) | 4.375 ms/img | 33.76 MP/s
+
+--- FDDB [p7_d6_468_curr_rf_tl] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: exp/cascades/p7_d6_468_curr_rf_tl.bin (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.05 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=12274.54 ms (find=12253.82 ms, cluster=20.71 ms) | 4.314 ms/img | 34.24 MP/s
+Eval:    919.09 ms | raw_dets=210572 | clustered_dets=27016 | peak_rss=419644 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   65.3645% |   43.8843% |   35.459
+      50 |   68.8261% |   46.2285% |   26.990
+     100 |   72.0170% |   48.3808% |   20.622
+     150 |   74.1249% |   49.8237% |   16.431
+     200 |   75.3239% |   50.6361% |   13.991
+     250 |   76.2135% |   51.2211% |   12.407
+     300 |   76.7550% |   51.6130% |   11.327
+     350 |   77.3545% |   52.0291% |   10.245
+     400 |   77.9346% |   52.4399% |    9.490
+     500 |   78.6115% |   52.9253% |    8.360
+    1000 |   80.5453% |   54.3651% |    5.455
+   22539 |   86.5790% |   59.6349% |      min (all dets)
+  [p7_d6_468_curr_rf_tl] PureC: Speed:   total=14630.38 ms (find=14607.94 ms, cluster=22.44 ms) | 5.142 ms/img | 28.73 MP/s
+
+--- FDDB [p7_d6_768_curr_raw] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: exp/cascades/p7_d6_768_curr.bin (393232 bytes, tdepth=6, ntrees=768)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.28 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=7085.38 ms (find=7080.87 ms, cluster=4.52 ms) | 2.490 ms/img | 59.31 MP/s
+Eval:    236.27 ms | raw_dets=82488 | clustered_dets=4966 | peak_rss=418236 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   66.1768% |   44.2168% |    9.378
+      50 |   69.5804% |   46.4807% |    5.976
+     100 |   71.4175% |   47.7376% |    4.026
+     150 |   72.7325% |   48.6742% |    2.978
+     200 |   73.4481% |   49.1593% |    2.435
+     250 |   74.0089% |   49.5921% |    2.042
+     300 |   74.3763% |   49.8614% |    1.798
+     350 |   74.8598% |   50.2291% |    1.524
+     400 |   75.2272% |   50.4743% |    1.284
+     500 |   75.7494% |   50.8720% |    0.971
+    1000 |   77.1031% |   51.9409% |    0.000
+     979 |   77.1031% |   51.9409% |      min (all dets)
+  [p7_d6_768_curr_raw] PureC: Speed:   total=7975.50 ms (find=7970.90 ms, cluster=4.60 ms) | 2.803 ms/img | 52.69 MP/s
+
+--- FDDB [p7_d6_768_curr_rf_tl] [NEON] ---
+=== FDDB BENCHMARK (UMass Protocol) ===
+Cascade: exp/cascades/p7_d6_768_curr_rf_tl.bin (393232 bytes, tdepth=6, ntrees=768)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.11 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=rect
+Speed:   total=9066.44 ms (find=9059.70 ms, cluster=6.74 ms) | 3.187 ms/img | 46.35 MP/s
+Eval:    369.42 ms | raw_dets=105886 | clustered_dets=9040 | peak_rss=418736 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   66.6215% |   44.5698% |   16.213
+      50 |   69.7351% |   46.6567% |   11.146
+     100 |   72.3264% |   48.4394% |    7.835
+     150 |   74.0282% |   49.6219% |    5.973
+     200 |   75.4400% |   50.5723% |    4.761
+     250 |   76.0588% |   50.9889% |    4.025
+     300 |   76.5036% |   51.3379% |    3.687
+     350 |   76.7937% |   51.5438% |    3.337
+     400 |   76.9097% |   51.6535% |    3.130
+     500 |   77.5092% |   52.0868% |    2.663
+    1000 |   79.2883% |   53.4347% |    1.525
+    4792 |   82.1505% |   55.7861% |      min (all dets)
+  [p7_d6_768_curr_rf_tl] PureC: Speed:   total=9938.14 ms (find=9931.56 ms, cluster=6.58 ms) | 3.493 ms/img | 42.29 MP/s
+
+=== SECTION 2: SINGLE-VIEW + core/picoreg.h (reg_rect_5x32_d5_s18.reg, eq-ellipse, NEON) ===
+--- p7_d6_468_curr_rf_tl + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Reg) ===
+Cascade: exp/cascades/p7_d6_468_curr_rf_tl.bin (239632 bytes, tdepth=6, ntrees=468) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 bytes)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.08 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=12595.93 ms (find=12506.21 ms, cluster=20.86 ms, reg=68.86 ms) | 4.427 ms/img | 33.36 MP/s
+Eval:    892.16 ms | raw_dets=210572 | clustered_dets=27016 | peak_rss=419772 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   65.2292% |   51.4843% |   35.774
+      50 |   68.5554% |   54.0038% |   27.555
+     100 |   71.7269% |   56.3663% |   21.027
+     150 |   73.8929% |   58.0042% |   16.723
+     200 |   75.1499% |   58.9434% |   14.219
+     250 |   75.8847% |   59.5136% |   12.673
+     300 |   76.5229% |   60.0015% |   11.486
+     350 |   76.9677% |   60.3539% |   10.484
+     400 |   77.5672% |   60.8059% |    9.643
+     500 |   78.3214% |   61.3842% |    8.478
+    1000 |   80.4293% |   63.0041% |    5.465
+   22533 |   86.6950% |   68.5674% |      min (all dets)
+--- p7_d6_768_curr_rf_tl + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Reg) ===
+Cascade: exp/cascades/p7_d6_768_curr_rf_tl.bin (393232 bytes, tdepth=6, ntrees=768) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 bytes)
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.07 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=8889.47 ms (find=8856.62 ms, cluster=6.55 ms, reg=26.30 ms) | 3.125 ms/img | 47.28 MP/s
+Eval:    351.07 ms | raw_dets=105886 | clustered_dets=9040 | peak_rss=418748 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   67.2404% |   53.0837% |   15.288
+      50 |   69.9865% |   55.1701% |   10.827
+     100 |   72.6939% |   57.1808% |    7.585
+     150 |   74.1443% |   58.3300% |    5.941
+     200 |   75.6140% |   59.4267% |    4.660
+     250 |   76.0975% |   59.8002% |    4.008
+     300 |   76.5423% |   60.1600% |    3.673
+     350 |   76.9097% |   60.4170% |    3.308
+     400 |   77.0644% |   60.5394% |    3.076
+     500 |   77.6446% |   60.9892% |    2.642
+    1000 |   79.2883% |   62.3831% |    1.525
+    4784 |   82.3052% |   64.8960% |      min (all dets)
+
+=== SECTION 3: MULTI-VIEW + core/picoreg.h (eq-ellipse, merge-mode 1, NEON) ===
+--- MV BASELINE: rf_p3_tree_then_leaf + OLD p4_profile_left_hq (scale=1.0) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/rf_p3_tree_then_leaf.bin (239632 B) | Profile: exp/cascades/p4_profile_left_hq.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=1.000 prof_bias=0.000 prof_min_q=0.000 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.09 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=16978.55 ms (frontal=9018.03 ms, profile_LR=7902.07 ms, cluster=14.52 ms, reg=43.92 ms) | 5.968 ms/img | 24.75 MP/s
+Eval:    564.10 ms | raw_dets=0 | clustered_dets=16705 | peak_rss=419732 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   64.2042% |   50.7157% |   26.975
+      50 |   69.7351% |   54.9150% |   17.011
+     100 |   73.4481% |   57.7378% |   11.276
+     150 |   75.6720% |   59.3704% |    8.501
+     200 |   76.3682% |   59.9194% |    7.447
+     250 |   77.1418% |   60.4989% |    6.439
+     300 |   77.8186% |   61.0028% |    5.759
+     350 |   78.2827% |   61.3560% |    5.302
+     400 |   78.7082% |   61.6910% |    4.770
+     500 |   79.3657% |   62.2263% |    4.046
+    1000 |   80.8934% |   63.4888% |    2.515
+   12324 |   84.7225% |   67.0966% |      min (all dets)
+--- MV PROFILE REFIT ONLY: rf_p3_tree_then_leaf + NEW rf_p4_prof_hq_tl (scale=0.30, minq=1.0) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/rf_p3_tree_then_leaf.bin (239632 B) | Profile: exp/cascades/rf_p4_prof_hq_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.300 prof_bias=0.000 prof_min_q=1.000 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.09 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=18493.46 ms (frontal=8842.43 ms, profile_LR=9611.56 ms, cluster=11.25 ms, reg=28.21 ms) | 6.500 ms/img | 22.72 MP/s
+Eval:    371.00 ms | raw_dets=0 | clustered_dets=9917 | peak_rss=419084 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   68.6134% |   54.1771% |   15.898
+      50 |   71.9783% |   56.6936% |   10.939
+     100 |   74.8985% |   58.8901% |    7.439
+     150 |   76.3875% |   60.0024% |    5.708
+     200 |   77.4512% |   60.7876% |    4.701
+     250 |   78.2634% |   61.3976% |    3.927
+     300 |   78.8822% |   61.9105% |    3.408
+     350 |   79.2690% |   62.2250% |    3.037
+     400 |   79.5011% |   62.4153% |    2.826
+     500 |   80.1779% |   62.9329% |    2.424
+    1000 |   81.6670% |   64.1701% |    1.403
+    5559 |   84.2777% |   66.4354% |      min (all dets)
+--- MV EXP 1.5 (768-tree + NEW rf_p4_prof_hq_tl, scale=0.30, minq=1.0) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/p7_d6_768_curr_rf_tl.bin (393232 B) | Profile: exp/cascades/rf_p4_prof_hq_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.300 prof_bias=0.000 prof_min_q=1.000 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.08 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=19102.44 ms (frontal=9289.46 ms, profile_LR=9774.80 ms, cluster=10.08 ms, reg=28.10 ms) | 6.714 ms/img | 22.00 MP/s
+Eval:    369.14 ms | raw_dets=0 | clustered_dets=9984 | peak_rss=419280 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   67.8205% |   53.5265% |   17.008
+      50 |   71.1081% |   56.0132% |   11.848
+     100 |   73.7575% |   58.0155% |    8.356
+     150 |   75.5947% |   59.3817% |    6.356
+     200 |   76.8517% |   60.3188% |    5.144
+     250 |   77.7412% |   60.9864% |    4.220
+     300 |   78.1860% |   61.3203% |    3.866
+     350 |   78.6695% |   61.6920% |    3.452
+     400 |   78.8436% |   61.8216% |    3.207
+     500 |   79.4624% |   62.3328% |    2.762
+    1000 |   81.3189% |   63.8133% |    1.585
+    5636 |   84.0843% |   66.2164% |      min (all dets)
+--- MV EXP 1.5 FAST (768-tree + NEW rf_p4_prof_fast_tl, scale=0.35, minq=0.5) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/p7_d6_768_curr_rf_tl.bin (393232 B) | Profile: exp/cascades/rf_p4_prof_fast_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.350 prof_bias=0.000 prof_min_q=0.500 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.05 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=15799.71 ms (frontal=9131.01 ms, profile_LR=6632.42 ms, cluster=9.02 ms, reg=27.27 ms) | 5.554 ms/img | 26.60 MP/s
+Eval:    361.86 ms | raw_dets=0 | clustered_dets=9666 | peak_rss=419476 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   68.3427% |   53.8883% |   15.691
+      50 |   71.2048% |   56.0713% |   11.111
+     100 |   73.9509% |   58.1393% |    7.764
+     150 |   75.5560% |   59.3735% |    6.032
+     200 |   76.6776% |   60.1848% |    4.932
+     250 |   77.4705% |   60.7873% |    4.114
+     300 |   78.1280% |   61.2790% |    3.722
+     350 |   78.4955% |   61.5455% |    3.355
+     400 |   78.6502% |   61.6773% |    3.134
+     500 |   79.2690% |   62.1606% |    2.675
+    1000 |   81.1448% |   63.6363% |    1.527
+    5331 |   83.8329% |   66.0324% |      min (all dets)
+--- MV EXP 1.5 240KB (468-tree + NEW rf_p4_prof_hq_tl, scale=0.30, minq=1.0) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/p7_d6_468_curr_rf_tl.bin (239632 B) | Profile: exp/cascades/rf_p4_prof_hq_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.300 prof_bias=0.000 prof_min_q=1.000 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.06 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=22452.53 ms (frontal=12721.21 ms, profile_LR=9635.20 ms, cluster=29.04 ms, reg=67.08 ms) | 7.892 ms/img | 18.72 MP/s
+Eval:    862.15 ms | raw_dets=0 | clustered_dets=26463 | peak_rss=420244 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   65.4806% |   51.6785% |   36.747
+      50 |   69.2903% |   54.5544% |   27.651
+     100 |   72.4425% |   56.8990% |   21.450
+     150 |   74.5117% |   58.4867% |   16.866
+     200 |   75.7494% |   59.4172% |   14.662
+     250 |   76.6003% |   60.0538% |   12.719
+     300 |   77.2191% |   60.5413% |   11.625
+     350 |   77.7412% |   60.9544% |   10.676
+     400 |   78.1667% |   61.3016% |    9.804
+     500 |   78.9789% |   61.9420% |    8.662
+    1000 |   81.1448% |   63.6005% |    5.533
+   21968 |   86.9271% |   68.7941% |      min (all dets)
+
+=== SECTION 4: BLIND CALTECH test_1000 (min=24, s=1.1, NEON) ===
+--- Caltech test_1000 [facefinder_2013] ---
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1311.13 ms (find=1310.35 ms, cluster=0.79 ms)
+  AP@0.50: 0.8694  (Rec@50FP=82.35%, Rec@100FP=85.13%, Rec@500FP=88.59%)
+  AP@0.30: 0.8812  (Rec@50FP=84.05%, Rec@100FP=86.42%, Rec@500FP=89.75%)
+--- Caltech test_1000 [rf_p5fast_d6_468] ---
+Cascade: exp/cascades/rf_p5fast_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1573.11 ms (find=1571.86 ms, cluster=1.25 ms)
+  AP@0.50: 0.8570  (Rec@50FP=80.72%, Rec@100FP=84.18%, Rec@500FP=87.37%)
+  AP@0.30: 0.8671  (Rec@50FP=81.60%, Rec@100FP=85.00%, Rec@500FP=88.39%)
+--- Caltech test_1000 [rf_p3_d6_468] ---
+Cascade: exp/cascades/rf_p3_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=2694.24 ms (find=2691.86 ms, cluster=2.37 ms)
+  AP@0.50: 0.8899  (Rec@50FP=79.36%, Rec@100FP=85.13%, Rec@500FP=90.36%)
+  AP@0.30: 0.8998  (Rec@50FP=80.58%, Rec@100FP=86.01%, Rec@500FP=91.24%)
+--- Caltech test_1000 [p7_d6_468_curr_raw] ---
+Cascade: exp/cascades/p7_d6_468_curr.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=3346.14 ms (find=3335.01 ms, cluster=11.13 ms)
+  AP@0.50: 0.8860  (Rec@50FP=72.98%, Rec@100FP=81.13%, Rec@500FP=89.34%)
+  AP@0.30: 0.9086  (Rec@50FP=73.73%, Rec@100FP=82.48%, Rec@500FP=91.11%)
+--- Caltech test_1000 [p7_d6_468_curr_rf_tl] ---
+Cascade: exp/cascades/p7_d6_468_curr_rf_tl.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=3724.98 ms (find=3719.05 ms, cluster=5.93 ms)
+  AP@0.50: 0.8978  (Rec@50FP=78.41%, Rec@100FP=84.25%, Rec@500FP=90.50%)
+  AP@0.30: 0.9196  (Rec@50FP=79.63%, Rec@100FP=85.95%, Rec@500FP=92.26%)
+--- Caltech test_1000 [p7_d6_768_curr_raw] ---
+Cascade: exp/cascades/p7_d6_768_curr.bin (393232 bytes, tdepth=6, ntrees=768)
+Speed:   total=2268.97 ms (find=2267.44 ms, cluster=1.53 ms)
+  AP@0.50: 0.8348  (Rec@50FP=81.06%, Rec@100FP=83.77%, Rec@500FP=85.06%)
+  AP@0.30: 0.8475  (Rec@50FP=81.81%, Rec@100FP=84.86%, Rec@500FP=86.29%)
+--- Caltech test_1000 [p7_d6_768_curr_rf_tl] ---
+Cascade: exp/cascades/p7_d6_768_curr_rf_tl.bin (393232 bytes, tdepth=6, ntrees=768)
+Speed:   total=2737.98 ms (find=2735.93 ms, cluster=2.04 ms)
+  AP@0.50: 0.8723  (Rec@50FP=79.63%, Rec@100FP=84.73%, Rec@500FP=88.80%)
+  AP@0.30: 0.8952  (Rec@50FP=80.11%, Rec@100FP=86.35%, Rec@500FP=90.97%)
+
+=== SECTION 5: 640x480 SPEED (min=100, s=1.2, stride=0.1, repeats=10, 50 imgs) ===
+--- 640x480 [facefinder_2013] ---
+  Up   PureC:          0.146 ms/img | 2099.03 MP/s | 36.08 Mwin/s | raw_dets=171 | clustered_dets=42
+  Up   NEON :          0.129 ms/img | 2386.57 MP/s | 41.02 Mwin/s | raw_dets=171 | clustered_dets=42
+  Rot8 PureC:          0.810 ms/img | 379.24 MP/s | 52.13 Mwin/s | raw_dets=223 | clustered_dets=67
+  Rot8 NEON :          0.728 ms/img | 422.20 MP/s | 58.04 Mwin/s | raw_dets=223 | clustered_dets=67
+--- 640x480 [rf_p5fast_d6_468] ---
+  Up   PureC:          0.159 ms/img | 1933.98 MP/s | 33.26 Mwin/s | raw_dets=336 | clustered_dets=43
+  Up   NEON :          0.142 ms/img | 2158.06 MP/s | 37.11 Mwin/s | raw_dets=336 | clustered_dets=43
+  Rot8 PureC:          0.991 ms/img | 309.88 MP/s | 42.63 Mwin/s | raw_dets=748 | clustered_dets=152
+  Rot8 NEON :          0.894 ms/img | 343.60 MP/s | 47.26 Mwin/s | raw_dets=748 | clustered_dets=152
+--- 640x480 [rf_p3_d6_468] ---
+  Up   PureC:          0.259 ms/img | 1187.61 MP/s | 20.43 Mwin/s | raw_dets=581 | clustered_dets=60
+  Up   NEON :          0.230 ms/img | 1335.47 MP/s | 22.96 Mwin/s | raw_dets=581 | clustered_dets=60
+  Rot8 PureC:          1.614 ms/img | 190.28 MP/s | 26.19 Mwin/s | raw_dets=1510 | clustered_dets=258
+  Rot8 NEON :          1.433 ms/img | 214.38 MP/s | 29.51 Mwin/s | raw_dets=1510 | clustered_dets=258
+--- 640x480 [p7_d6_468_curr_rf_tl] ---
+  Up   PureC:          0.326 ms/img | 941.75 MP/s | 16.20 Mwin/s | raw_dets=983 | clustered_dets=115
+  Up   NEON :          0.298 ms/img | 1029.78 MP/s | 17.74 Mwin/s | raw_dets=983 | clustered_dets=115
+  Rot8 PureC:          2.321 ms/img | 132.36 MP/s | 18.38 Mwin/s | raw_dets=6853 | clustered_dets=875
+  Rot8 NEON :          2.047 ms/img | 150.05 MP/s | 20.86 Mwin/s | raw_dets=6853 | clustered_dets=875
+--- 640x480 [p7_d6_768_curr_rf_tl] ---
+  Up   PureC:          0.283 ms/img | 1086.99 MP/s | 18.69 Mwin/s | raw_dets=487 | clustered_dets=54
+  Up   NEON :          0.262 ms/img | 1173.36 MP/s | 20.18 Mwin/s | raw_dets=487 | clustered_dets=54
+  Rot8 PureC:          1.846 ms/img | 166.42 MP/s | 22.92 Mwin/s | raw_dets=2007 | clustered_dets=408
+  Rot8 NEON :          1.625 ms/img | 189.03 MP/s | 26.05 Mwin/s | raw_dets=2007 | clustered_dets=408
+
+=== SECTION 3B: SAVE ROC FOR NEW ALL-TIME MV CHAMPIONS (rf_p3 + rf_p4_prof_{hq,fast}_tl + picoreg) ===
+--- MV CHAMPION HQ: rf_p3_tree_then_leaf + rf_p4_prof_hq_tl (scale=0.30, minq=1.0) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/rf_p3_tree_then_leaf.bin (239632 B) | Profile: exp/cascades/rf_p4_prof_hq_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.300 prof_bias=0.000 prof_min_q=1.000 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.34 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=18847.14 ms (frontal=9013.91 ms, profile_LR=9791.68 ms, cluster=11.69 ms, reg=29.86 ms) | 6.625 ms/img | 22.30 MP/s
+Eval:    388.36 ms | raw_dets=0 | clustered_dets=9917 | peak_rss=419152 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   68.6134% |   54.1771% |   15.898
+      50 |   71.9783% |   56.6936% |   10.939
+     100 |   74.8985% |   58.8901% |    7.439
+     150 |   76.3875% |   60.0024% |    5.708
+     200 |   77.4512% |   60.7876% |    4.701
+     250 |   78.2634% |   61.3976% |    3.927
+     300 |   78.8822% |   61.9105% |    3.408
+     350 |   79.2690% |   62.2250% |    3.037
+     400 |   79.5011% |   62.4153% |    2.826
+     500 |   80.1779% |   62.9329% |    2.424
+    1000 |   81.6670% |   64.1701% |    1.403
+    5559 |   84.2777% |   66.4354% |      min (all dets)
+--- MV CHAMPION FAST: rf_p3_tree_then_leaf + rf_p4_prof_fast_tl (scale=0.35, minq=0.5) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/rf_p3_tree_then_leaf.bin (239632 B) | Profile: exp/cascades/rf_p4_prof_fast_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.350 prof_bias=0.000 prof_min_q=0.500 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.16 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=15651.75 ms (frontal=8912.97 ms, profile_LR=6699.99 ms, cluster=10.40 ms, reg=28.40 ms) | 5.501 ms/img | 26.85 MP/s
+Eval:    375.25 ms | raw_dets=0 | clustered_dets=9596 | peak_rss=418840 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   68.7488% |   54.2537% |   15.392
+      50 |   72.8099% |   57.2980% |    9.518
+     100 |   74.8598% |   58.8466% |    7.051
+     150 |   76.2328% |   59.8630% |    5.478
+     200 |   77.2191% |   60.5936% |    4.524
+     250 |   78.0700% |   61.2643% |    3.729
+     300 |   78.6695% |   61.7473% |    3.210
+     350 |   78.9983% |   62.0241% |    2.919
+     400 |   79.3270% |   62.2652% |    2.712
+     500 |   79.9265% |   62.7271% |    2.314
+    1000 |   81.3962% |   63.8972% |    1.351
+    5249 |   84.0650% |   66.2673% |      min (all dets)
+--- MV ULTRA-FAST: rf_p5fast_tree_then_leaf + rf_p4_prof_fast_tl (scale=0.35, minq=0.5) + picoreg ---
+=== FDDB BENCHMARK (UMass Protocol + Multi-View) ===
+Frontal: exp/cascades/rf_p5fast_tree_then_leaf.bin (239632 B) | Profile: exp/cascades/rf_p4_prof_fast_tl.bin (259600 B) | Reg: exp/cascades/reg_rect_5x32_d5_s18.reg (101792 B)
+MV Cfg:  mode=1 prof_scale=0.350 prof_bias=0.000 prof_min_q=0.500 frontal_flip=0
+Dataset: 10 folds, 2845 images (420.26 MP), 5171 faces, preload=1.07 s
+Params:  minsize=24.0 maxsize=0.0 scale=1.10 stride=0.10 angles=1 shape=ellipse
+Speed:   total=11858.26 ms (frontal=5131.90 ms, profile_LR=6700.11 ms, cluster=5.86 ms, reg=20.39 ms) | 4.168 ms/img | 35.44 MP/s
+Eval:    266.13 ms | raw_dets=0 | clustered_dets=6403 | peak_rss=418640 KB
+
+FDDB ROC Curve (Official Discrete & Continuous Detection Rates):
+   FP <= |   Discrete | Continuous |    q_thr
+  -------+------------+------------+---------
+      25 |   69.5997% |   54.8947% |    7.089
+      50 |   71.7656% |   56.5355% |    5.079
+     100 |   74.4537% |   58.5666% |    3.386
+     150 |   75.7880% |   59.6158% |    2.575
+     200 |   76.7550% |   60.3225% |    2.155
+     250 |   77.3158% |   60.7295% |    1.861
+     300 |   77.8379% |   61.1039% |    1.566
+     350 |   78.2634% |   61.4171% |    1.366
+     400 |   78.8822% |   61.8954% |    1.197
+     500 |   79.3464% |   62.2674% |    0.972
+    1000 |   80.5647% |   63.2853% |    0.438
+    2176 |   81.7443% |   64.2946% |      min (all dets)

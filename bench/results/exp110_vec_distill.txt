@@ -1,0 +1,108 @@
+================================================================================
+EXP 1.10 PENULTIMATE 16-D FEATURE-VECTOR DISTILLATION (MODE A & MODE B)
+================================================================================
+
+=== STEP 1: TRAIN MODE B 17->32->1 MLP READOUT (STRICTLY BLIND TO FDDB/CALTECH TEST) ===
+Extracted 68716 clustered detections (19800 pos, 48916 neg) -> scratch/exp110/mb_pure.bin
+Mode B MLP (17->32->1, 609 params): val_loss=0.1704 | val AUC q-only=0.96238 -> MLP=0.97091
+Saved exp/cascades/modeb_mlp_pure.bin (2580 bytes)
+Extracted 41433 clustered detections (19478 pos, 21955 neg) -> scratch/exp110/mb_blend.bin
+Mode B MLP (17->32->1, 609 params): val_loss=0.1931 | val AUC q-only=0.96617 -> MLP=0.97142
+Saved exp/cascades/modeb_mlp_blend.bin (2580 bytes)
+
+=== SECTION 1: FULL 10-FOLD BLIND FDDB (min=24, s=1.1, PureC core/picornt.c) ===
+--- FDDB Mode A [core/facefinder] ---
+Cascade: core/facefinder (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5341.48 ms (find=5335.06 ms, cluster=6.42 ms) | 1.877 ms/img | 78.68 MP/s
+      25 |   71.7076% |   47.8769% |   10.506
+      50 |   73.9509% |   49.3820% |    6.792
+     100 |   75.6914% |   50.5395% |    4.424
+     400 |   78.6115% |   52.6149% |    1.712
+    1000 |   80.1006% |   53.7661% |    0.572
+--- FDDB Mode A [exp/cascades/p10_vec16_pure.bin] ---
+Cascade: exp/cascades/p10_vec16_pure.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4289.67 ms (find=4283.08 ms, cluster=6.59 ms) | 1.508 ms/img | 97.97 MP/s
+      25 |   65.2292% |   43.6246% |   17.608
+      50 |   69.1356% |   46.2184% |   11.761
+     100 |   72.1137% |   48.2237% |    7.821
+     400 |   76.6389% |   51.3990% |    2.812
+    1000 |   79.2497% |   53.2420% |    1.253
+--- FDDB Mode A [exp/cascades/rf_p10_vec16_pure_tl.bin] ---
+Cascade: exp/cascades/rf_p10_vec16_pure_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4842.95 ms (find=4834.89 ms, cluster=8.07 ms) | 1.702 ms/img | 86.78 MP/s
+      25 |   68.0913% |   45.5713% |   18.061
+      50 |   71.2435% |   47.6499% |   12.634
+     100 |   73.6028% |   49.2706% |    9.038
+     400 |   78.0893% |   52.3976% |    3.359
+    1000 |   80.1973% |   53.9244% |    1.678
+--- FDDB Mode A [exp/cascades/p10_vec16_blend.bin] ---
+Cascade: exp/cascades/p10_vec16_blend.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4722.60 ms (find=4717.06 ms, cluster=5.54 ms) | 1.660 ms/img | 88.99 MP/s
+      25 |   69.0775% |   46.1952% |   11.775
+      50 |   71.7656% |   47.9917% |    7.590
+     100 |   73.8735% |   49.4395% |    5.034
+     400 |   77.9153% |   52.2798% |    1.580
+    1000 |   79.6364% |   53.5732% |    0.408
+--- FDDB Mode A [exp/cascades/rf_p10_vec16_blend_tl.bin] ---
+Cascade: exp/cascades/rf_p10_vec16_blend_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5366.60 ms (find=5359.81 ms, cluster=6.79 ms) | 1.886 ms/img | 78.31 MP/s
+      25 |   70.1412% |   46.9540% |   14.162
+      50 |   72.9453% |   48.8340% |    9.258
+     100 |   75.1499% |   50.3334% |    6.250
+     400 |   78.9983% |   52.9951% |    2.213
+    1000 |   80.5067% |   54.1459% |    0.881
+--- FDDB Mode B [rf_p10_vec16_pure_tl + 16-D MLP (2.6 KB)] ---
+Cascade: exp/cascades/rf_p10_vec16_pure_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4834.58 ms (find=4826.42 ms, cluster=8.16 ms) | 1.699 ms/img | 86.93 MP/s
+      25 |   70.9921% |   47.4871% |    2.463
+      50 |   73.0613% |   48.8786% |    1.933
+     100 |   75.2079% |   50.3356% |    1.112
+     400 |   78.4568% |   52.6429% |   -0.428
+    1000 |   80.5647% |   54.1570% |   -1.532
+--- FDDB Mode B [rf_p10_vec16_blend_tl + 16-D MLP (2.6 KB)] ---
+Cascade: exp/cascades/rf_p10_vec16_blend_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5349.93 ms (find=5343.11 ms, cluster=6.82 ms) | 1.880 ms/img | 78.55 MP/s
+      25 |   70.9341% |   47.4749% |    2.246
+      50 |   74.0282% |   49.5496% |    1.337
+     100 |   75.8654% |   50.8031% |    0.705
+     400 |   79.0950% |   53.0479% |   -1.140
+    1000 |   80.8741% |   54.3368% |   -2.356
+
+=== SECTION 2: BLIND CALTECH test_1000 (min=24, s=1.1, PureC core/picornt.c) ===
+--- Caltech [core/facefinder] ---
+Cascade: core/facefinder (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1589.65 ms (find=1587.58 ms, cluster=2.07 ms)
+  AP@0.50: 0.8833  (Rec@50FP=81.53%, Rec@100FP=86.69%, Rec@500FP=89.88%)
+  AP@0.30: 0.8976  (Rec@50FP=85.61%, Rec@100FP=87.85%, Rec@500FP=91.24%)
+--- Caltech [exp/cascades/p10_vec16_pure.bin] ---
+Cascade: exp/cascades/p10_vec16_pure.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1249.80 ms (find=1247.76 ms, cluster=2.03 ms)
+  AP@0.50: 0.8720  (Rec@50FP=78.68%, Rec@100FP=83.98%, Rec@500FP=88.66%)
+  AP@0.30: 0.8912  (Rec@50FP=80.45%, Rec@100FP=86.08%, Rec@500FP=90.56%)
+--- Caltech [exp/cascades/rf_p10_vec16_pure_tl.bin] ---
+Cascade: exp/cascades/rf_p10_vec16_pure_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1397.31 ms (find=1394.83 ms, cluster=2.48 ms)
+  AP@0.50: 0.8891  (Rec@50FP=80.86%, Rec@100FP=85.54%, Rec@500FP=89.95%)
+  AP@0.30: 0.9093  (Rec@50FP=82.42%, Rec@100FP=87.71%, Rec@500FP=91.85%)
+--- Caltech [exp/cascades/p10_vec16_blend.bin] ---
+Cascade: exp/cascades/p10_vec16_blend.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1430.65 ms (find=1428.83 ms, cluster=1.82 ms)
+  AP@0.50: 0.8716  (Rec@50FP=80.45%, Rec@100FP=84.93%, Rec@500FP=88.87%)
+  AP@0.30: 0.8877  (Rec@50FP=82.62%, Rec@100FP=86.63%, Rec@500FP=90.36%)
+--- Caltech [exp/cascades/rf_p10_vec16_blend_tl.bin] ---
+Cascade: exp/cascades/rf_p10_vec16_blend_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1588.88 ms (find=1586.71 ms, cluster=2.17 ms)
+  AP@0.50: 0.8879  (Rec@50FP=81.67%, Rec@100FP=85.95%, Rec@500FP=90.43%)
+  AP@0.30: 0.9066  (Rec@50FP=83.71%, Rec@100FP=88.05%, Rec@500FP=92.33%)
+
+=== SECTION 3: 640x480 SPEED (min=100, s=1.2, repeats=20 up / 10 rot8, 50 imgs) ===
+--- 640x480 [core/facefinder] ---
+  Up  : 0.184 ms/img | 1670.17 MP/s | 28.72 Mwin/s | raw_dets=556 | clustered_dets=49
+  Rot8: 1.123 ms/img | 273.44 MP/s | 37.61 Mwin/s | raw_dets=983 | clustered_dets=113
+--- 640x480 [exp/cascades/rf_p10_vec16_pure_tl.bin] ---
+  Up  : 0.179 ms/img | 1715.98 MP/s | 29.52 Mwin/s | raw_dets=611 | clustered_dets=59
+  Rot8: 1.053 ms/img | 291.86 MP/s | 40.15 Mwin/s | raw_dets=1158 | clustered_dets=136
+--- 640x480 [exp/cascades/rf_p10_vec16_blend_tl.bin] ---
+  Up  : 0.183 ms/img | 1678.09 MP/s | 28.86 Mwin/s | raw_dets=556 | clustered_dets=55
+  Rot8: 1.135 ms/img | 270.54 MP/s | 37.21 Mwin/s | raw_dets=957 | clustered_dets=100
+EXP 1.10 COMPLETE

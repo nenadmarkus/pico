@@ -1,0 +1,32 @@
+=== 1. STRICT -std=c11 -Wall -Wextra -Wpedantic COMPILE CHECK (x86_64 Intel N97) ===
+All 4 x86_64 object builds: 0 errors, 0 warnings!
+
+=== 2. INTEL N97 (x86_64 AVX2) BENCHMARKS ===
+2013 orig         FDDB1: total=6999.83 ms (24.137 ms/img,    6.2 MP/s) | raw=4710 cl=618
+exact(NO_SIMD)    FDDB1: total=1013.56 ms (3.495 ms/img,   42.6 MP/s) | raw=4710 cl=618
+exact(AVX2)       FDDB1: total= 906.74 ms (3.127 ms/img,   47.6 MP/s) | raw=4710 cl=618
+picornt(NO_SIMD)  FDDB1: total= 855.14 ms (2.949 ms/img,   50.5 MP/s) | raw=4159 cl=558
+picornt(AVX2)     FDDB1: total= 745.14 ms (2.569 ms/img,   57.9 MP/s) | raw=4159 cl=558
+
+exact(NO_SIMD)    640up: total=  56.86 ms (0.569 ms/img,  540.3 MP/s) | raw=463 cl=109
+exact(AVX2)       640up: total=  48.18 ms (0.482 ms/img,  637.6 MP/s) | raw=463 cl=109
+picornt(NO_SIMD)  640up: total=  37.64 ms (0.376 ms/img,  816.2 MP/s) | raw=373 cl=86
+picornt(AVX2)     640up: total=  29.24 ms (0.292 ms/img, 1050.7 MP/s) | raw=373 cl=86
+
+exact(NO_SIMD)    640r8: total= 343.75 ms (3.438 ms/img,   89.4 MP/s) | raw=641 cl=174
+exact(AVX2)       640r8: total= 289.48 ms (2.895 ms/img,  106.1 MP/s) | raw=641 cl=174
+picornt(NO_SIMD)  640r8: total= 215.95 ms (2.159 ms/img,  142.3 MP/s) | raw=459 cl=117
+picornt(AVX2)     640r8: total= 152.65 ms (1.527 ms/img,  201.2 MP/s) | raw=459 cl=117
+
+=== 3. BIT-EXACTNESS & CROSS-ISA SHA256 (Intel N97) ===
+exact(AVX2) vs 2013 orig FDDB1: 100% BIT-EXACT
+picornt(AVX2) vs NO_SIMD FDDB1: 100% BIT-EXACT
+picornt(AVX2) vs NO_SIMD 640up: 100% BIT-EXACT
+picornt(AVX2) vs NO_SIMD 640r8: 100% BIT-EXACT
+afc2fe18942a3fd3c980d534eb0388101a1b80aefadae8d277961a78ae99707e  p_avx_f1.txt
+5647bab616cd336ca898111862eb87b1e5c4e767383af58fd39c190a291b0bfc  p_avx_up.txt
+57aa8142b89b8af50e2c48c39c7913625061a4fd0336750b6c76a111d55c9465  p_avx_r8.txt
+b4132ac50ad2e504fa833fe0425f698c9a9af01d8c8e739d0806d9cc552f91e6  ex_avx_f1.txt
+
+=== 4. TRAINER accum_interior_features AVX2 MICROBENCH (N=50000, nrands=512, 1 thread) ===
+Scalar=0.094 s | AVX2=0.053 s | Speedup=1.76x | Bit-exact=EXACT

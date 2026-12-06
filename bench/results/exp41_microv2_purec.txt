@@ -1,0 +1,37 @@
+# Exp 4.1 v6 — MicroV2 (MBConv + FullRes3x3 + HardSE + HSwish + Spatial Feature-Map KD + 45-ep EMA + Pass-2)
+# Date: 2026-12-05
+# Runtime: Pure C11 tools/picocnn.h (zero external deps, zero SIMD, zero heap in inference, ASan+UBSan clean)
+# Single-core Apple Silicon aarch64, gcc 13.3.0 -std=c11 -O3 -Wall -Wextra -Wpedantic -Werror
+
+=== EXPORTED v2 .PCNN MODELS (BN-Folded Per-Channel Symmetric INT8) ===
+tools/microv2_s.pcnn      : 352,148 B (343.9 KB) | 48x48 |  9.83M MACs/crop | scratch= 891.2 KB | 4.21 ms/crop (Pure C11)
+exp/models/microv2_m.pcnn : 551,852 B (538.9 KB) | 48x48 | 15.28M MACs/crop | scratch=1107.3 KB | 6.93 ms/crop (Pure C11)
+
+=== 1. BLIND 10-FOLD FDDB — SPARSE padB (5.6 crops/img, Pure C11 INT8, TTA=0) ===
+MicroV2-S Pass-1 (344 KB, S2=23.63 ms/img)       : D@25=85.50 D@50=87.12 D@100=88.18 D@400=89.02 D@1000=89.34 | C@100=70.99 C@400=71.64 C@1000=71.97
+MicroV2-S Pass-2 (+1.9/img, +8.19 ms/img, qb=1.0): D@25=86.31 D@50=87.89 D@100=88.74 D@400=89.44 D@1000=89.54 | C@100=71.31 C@400=71.88 C@1000=71.97
+MicroV2-M Pass-1 (539 KB, S2=38.86 ms/img)       : D@25=86.58 D@50=87.93 D@100=88.45 D@400=89.25 D@1000=89.50 | C@100=71.22 C@400=71.86 C@1000=72.14
+MicroV2-M Pass-2 (+1.9/img, +13.31 ms/img, qb=1) : D@25=86.81 D@50=88.18 D@100=88.74 D@400=89.36 D@1000=89.38 | C@100=71.56 C@400=72.06 C@1000=72.11
+
+=== 2. BLIND 10-FOLD FDDB — 2-TIER PURE-C11 CASCADE (Micro32S 48 KB -> MicroV2 + Pass-2, TTA=0) ===
+Micro32S(-2.5)->MicroV2-S Pass-1 (392 KB, 13.7/img, S2= 85.6 ms/img): D@25=85.36 D@50=88.15 D@100=90.12 D@400=92.38 D@1000=93.44 | C@400=74.00 C@1000=74.86
+Micro32S(-2.5)->MicroV2-S Pass-2 (+3.6/img, +15.7 ms/img, qb=1.5)   : D@25=86.46 D@50=88.78 D@100=90.76 D@400=93.10 D@1000=93.89 | C@400=74.46 C@1000=75.08
+Micro32S(-2.5)->MicroV2-M Pass-1 (587 KB, 13.7/img, S2=123.0 ms/img): D@25=86.04 D@50=88.55 D@100=90.43 D@400=92.55 D@1000=93.54 | C@400=74.22 C@1000=75.00
+Micro32S(-2.5)->MicroV2-M Pass-2 (+3.4/img, +24.3 ms/img, qb=1.5)   : D@25=86.52 D@50=89.09 D@100=90.76 D@400=92.92 D@1000=93.99 | C@400=74.58 C@1000=75.37
+
+=== 3. BLIND 10-FOLD FDDB — DENSE padC250 + PURE-C11 PASS-2 (TTA=0, INT8) ===
+MicroV2-S Pass-1 (344 KB, INT8)                     : D@25=84.55 D@50=88.26 D@100=90.35 D@400=92.94 D@1000=94.16 | C@100=72.51 C@400=74.45 C@1000=75.38 | Oracle=96.09%
+MicroV2-S Pass-2 (+7.0/img, +30.1 ms/img, qb=1.0)   : D@25=86.85 D@50=89.33 D@100=90.52 D@400=93.54 D@1000=94.70 | C@100=72.55 C@400=74.76 C@1000=75.67 | Oracle=96.07%
+MicroV2-M Pass-1 (539 KB, INT8)                     : D@25=85.98 D@50=88.45 D@100=90.49 D@400=93.12 D@1000=94.24 | C@100=72.75 C@400=74.68 C@1000=75.54 | Oracle=96.25%
+MicroV2-M Pass-2 (+6.6/img, +46.5 ms/img, qb=1.0)   : D@25=86.17 D@50=88.63 D@100=90.76 D@400=93.56 D@1000=94.47 | C@100=72.97 C@400=75.02 C@1000=75.68 | Oracle=96.17%
+
+=== 4. 640x480 WEBCAM END-TO-END (1,000 REAL CALTECH FRAMES, min=100, s=1.2, 1 CORE PURE C11) ===
+core/facefinder + tools/microv2_s.pcnn (thr= 0.0, 1.20/img): S1=0.215 ms | S2= 5.413 ms | Total= 5.628 ms/img (178 FPS)
+core/facefinder + tools/microv2_s.pcnn (thr=-1.5, 1.71/img): S1=0.269 ms | S2= 7.699 ms | Total= 7.968 ms/img (126 FPS)
+core/facefinder + exp/models/microv2_m (thr= 0.0, 1.20/img): S1=0.209 ms | S2= 8.712 ms | Total= 8.921 ms/img (112 FPS)
+core/facefinder + exp/models/microv2_m (thr=-1.5, 1.71/img): S1=0.276 ms | S2=12.562 ms | Total=12.838 ms/img ( 78 FPS)
+
+Saved ROC curves:
+  bench/results/roc/exp41_padB_p2_microv2s_int8_eqell_{DiscROC,ContROC}.txt
+  bench/results/roc/exp41_cas32_v2s_p2_int8_eqell_{DiscROC,ContROC}.txt
+  bench/results/roc/exp41_padC_p2_microv2s_int8_eqell_{DiscROC,ContROC}.txt
