@@ -1,0 +1,33 @@
+# Exp 4.1 v5 — Pure-C11 tools/picocnn.h Parity & Single-Core Wall-Clock CPU Benchmarks
+# Date: 2026-12-05
+# Compiler: gcc 13.3.0 -std=c11 -O3 -Wall -Wextra -Wpedantic -Werror (aarch64 Apple Silicon, 1 CPU core)
+# Sanitizer: -fsanitize=address,undefined passed cleanly on all 4 .pcnn models.
+# Zero external runtime deps, zero SIMD intrinsics, zero heap allocations inside inference.
+
+=== EXPORTED .PCNN MODELS (BN-Folded Per-Channel Symmetric INT8) ===
+exp/models/micro24_xs.pcnn :  24,732 B ( 24.2 KB) | 24x24 | 0.23M MACs/crop | scratch= 43.1 KB |   68.2 us/crop
+tools/micro32_s.pcnn       :  49,324 B ( 48.2 KB) | 32x32 | 0.80M MACs/crop | scratch=100.4 KB |  226.8 us/crop
+tools/micro48_m.pcnn       : 156,900 B (153.2 KB) | 48x48 | 3.69M MACs/crop | scratch=225.5 KB | 1179.9 us/crop
+exp/models/micro48_l.pcnn  : 380,096 B (371.2 KB) | 48x48 | 8.08M MACs/crop | scratch=333.6 KB | 2914.6 us/crop
+
+=== 1. BLIND 10-FOLD FDDB (2,845 IMGS, 1 CORE PURE C11, EXACT UMASS EQ-ELLIPSE) ===
+[padB: Stage-1 core/facefinder loose + pad 0.18 = 12.03 s (4.23 ms/img), 5.6 props/img]
+  micro24_xs ( 24.2 KB): S2=  1.09 s ( 0.38 ms/img) | Total= 4.61 ms/img | D@25=75.38 D@50=77.28 D@100=79.52 D@400=83.56 D@1000=85.71 | C@400=65.25 C@1000=67.00
+  micro32_s  ( 48.2 KB): S2=  3.62 s ( 1.27 ms/img) | Total= 5.50 ms/img | D@25=80.45 D@50=82.67 D@100=84.24 D@400=86.54 D@1000=87.74 | C@400=68.89 C@1000=69.89
+  micro48_m  (153.2 KB): S2= 18.83 s ( 6.62 ms/img) | Total=10.85 ms/img | D@25=84.18 D@50=85.77 D@100=86.71 D@400=88.32 D@1000=88.84 | C@400=70.21 C@1000=70.69
+  micro48_l  (371.2 KB): S2= 46.51 s (16.35 ms/img) | Total=20.58 ms/img | D@25=84.49 D@50=86.58 D@100=87.49 D@400=88.59 D@1000=89.05 | C@400=70.65 C@1000=71.04
+
+[padC250: Stage-1 core/facefinder nt=240 + pad 0.18 + Peak-NMS = 17.55 s (6.17 ms/img), 107.8 props/img]
+  micro32_s dense (48.2 KB)            : S2= 71.86 s (25.26 ms/img) | Total=31.43 ms/img | D@25=78.98 D@100=84.41 D@400=87.60 D@1000=89.36 | C@400=69.56 C@1000=70.98
+  micro24_xs(-2.5)->micro48_m (177 KB) : S2= 90.61 s (31.85 ms/img) | Total=38.02 ms/img | D@25=83.27 D@100=87.28 D@400=90.00 D@1000=91.12 | C@400=71.32 C@1000=72.22
+  micro32_s(-2.5)->micro48_l  (419 KB) : S2=186.49 s (65.55 ms/img) | Total=71.72 ms/img | D@25=83.02 D@100=88.90 D@400=91.47 D@1000=92.40 | C@400=72.73 C@1000=73.46
+
+=== 2. END-TO-END 640x480 WEBCAM THROUGHPUT (1,000 REAL CALTECH FRAMES, min=100, s=1.2, 1 CORE PURE C11) ===
+  core/facefinder + micro24_xs (thr= 0.0, 1.20 props/img): S1=0.203 ms | S2=0.085 ms | Total=0.288 ms/img (3,475 FPS)
+  core/facefinder + micro24_xs (thr=-1.5, 1.71 props/img): S1=0.246 ms | S2=0.118 ms | Total=0.364 ms/img (2,749 FPS)
+  core/facefinder + micro32_s  (thr= 0.0, 1.20 props/img): S1=0.205 ms | S2=0.279 ms | Total=0.484 ms/img (2,066 FPS)
+  core/facefinder + micro32_s  (thr=-1.5, 1.71 props/img): S1=0.245 ms | S2=0.395 ms | Total=0.641 ms/img (1,561 FPS)
+  core/facefinder + micro48_m  (thr= 0.0, 1.20 props/img): S1=0.204 ms | S2=1.450 ms | Total=1.654 ms/img (  604 FPS)
+  core/facefinder + micro48_m  (thr=-1.5, 1.71 props/img): S1=0.246 ms | S2=2.051 ms | Total=2.298 ms/img (  435 FPS)
+  core/facefinder + micro48_l  (thr= 0.0, 1.20 props/img): S1=0.203 ms | S2=3.545 ms | Total=3.748 ms/img (  267 FPS)
+  core/facefinder + micro48_l  (thr=-1.5, 1.71 props/img): S1=0.246 ms | S2=5.026 ms | Total=5.272 ms/img (  190 FPS)

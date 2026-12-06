@@ -1,0 +1,61 @@
+# Exp 4.2, 4.4, 4.5, 4.6 — Summary Results
+# Date: 2026-12-05
+# Hardware: Apple Silicon aarch64 (10-core, NEON + ARMv8.2 SDOT), AMD Ryzen 9 5900X (x86_64 AVX2+FMA), 2x RTX 3060
+
+=== 4.2 GUARDED SIMD (tools/picocnn.h) & UNIFIED API (tools/picopipe.h) ===
+Parity vs Scalar Pure-C11 (-DPICOCNN_NO_SIMD=1):
+  Micro32S NEON FP32 : max_abs_diff = 4.29e-6 | 0.00% FDDB diff
+  MicroV2-S NEON FP32: max_abs_diff = 8.31e-6 | 0.00% FDDB diff
+  MicroV2-S AVX2+FMA : max_abs_diff = 2.00e-6
+  MicroV2-S NEON SDOT: 0.00% FDDB D@100/D@400/D@1000/C@1000 diff (-0.06% D@25)
+  ASan + UBSan       : 100% clean (-std=c11 -Wall -Wextra -Wpedantic -Werror)
+
+Per-Crop Stage-2 Speedup (1 CPU core):
+  Apple Silicon aarch64:
+    Micro32S  : 230.8 us scalar ->  78.8 us NEON FP32 (2.93x)
+    MicroV2-S : 4265.7 us scalar -> 552.0 us NEON FP32 (7.73x) -> 418.1 us NEON SDOT (10.20x)
+  AMD Ryzen 9 5900X x86_64:
+    Micro32S  : 381.6 us scalar ->  71.4 us AVX2+FMA (5.34x)
+    MicroV2-S : 5781.5 us scalar -> 597.4 us AVX2+FMA (9.68x)
+
+End-to-End Single-Core Wall-Clock (tools/picopipe.h, 1 core Apple Silicon):
+  FDDB 2,845 imgs:
+    fast     (padB + Micro32S, 48 KB)               :  3.61 ms/img (276.6 FPS) [was 5.50 ms]
+    balanced (padB + MicroV2-S + Pass-2, 344 KB)    :  6.99 ms/img NEON |  6.32 ms/img SDOT (158.2 FPS) [was 31.8 ms, 5.0x]
+    accurate (padC250 + 2-tier Micro32S->V2S, 392KB): 18.26 ms/img NEON | 17.31 ms/img SDOT ( 57.8 FPS) [was 101.4 ms, 5.9x]
+  640x480 Webcam (1,000 Caltech frames, min=100, s=1.2, 1 core):
+    core/facefinder (thr=-1.5) + Micro32S  NEON     : 0.374 ms/img (2,671 FPS) [was 1,561 FPS]
+    core/facefinder (thr=-1.5) + Micro48M  NEON     : 0.722 ms/img (1,384 FPS) [was   435 FPS]
+    core/facefinder (thr=-1.5) + MicroV2-S NEON/SDOT: 1.197 ms (836 FPS) / 0.989 ms (1,011 FPS) [was 126 FPS]
+    core/facefinder (thr= 0.0) + MicroV2-S NEON/SDOT: 0.886 ms (1,129 FPS) / 0.724 ms (1,381 FPS) [was 178 FPS]
+
+=== 4.5 BORDER-CLAMPED SCAN ANALYSIS (exp/picornt_border_exp.c vs core/picornt.c) ===
+  core/picornt.c baseline             (  0 LOC) :  5.38 s FDDB | D@25=71.71% D@100=75.69% D@400=78.61% D@1000=80.10%
+  Zero-copy clamped (frac=0.25, s>=24)(+111 LOC): 11.03 s (2.05x) | D@25=72.98% D@100=76.97% D@400=79.95% D@1000=81.43%
+  Zero-copy clamped (frac=0.15, s>=24)(+111 LOC): 12.66 s (2.35x) | D@25=73.04% D@100=77.03% D@400=80.14% D@1000=81.63%
+  Zero-copy clamped (frac=0.15, s>=64)(+111 LOC):  8.05 s (1.50x) | D@25=72.85% D@100=76.72% D@400=79.77% D@1000=81.24%
+  Caller replicate pad (pad_frac=0.18)(  0 LOC) :  7.57 s (1.41x) | D@1000=81.96% (+1.86%)  <-- FASTER, HIGHER ACCURACY, 0 CORE LOC!
+
+=== 4.4 ACCURACY FRONTIER EXPERIMENTS (exp/ ONLY, RGB NOT PROMOTED) ===
+Exact padC_18 (min=18, s=1.08, pad=0.18, nt=240, thr=-2.0, Peak-NMS 0.50, top_k=250):
+  Baseline MicroV2-S (Gray, Pass-1 NMS)         : D@25=85.21 D@50=87.97 D@100=90.27 D@400=92.92 D@1000=94.12 | C@1000=75.34 | Oracle=96.91%
+  Baseline MicroV2-S (Gray, Pass-1 WBF)         : D@25=85.73 D@50=88.53 D@100=90.43 D@400=93.02 D@1000=94.30 | C@1000=75.47 | Oracle=96.94%
+  Baseline MicroV2-S (Gray, Pass-2 NMS)         : D@25=86.71 D@50=88.94 D@100=90.58 D@400=93.54 D@1000=94.89 | C@1000=75.82 | Oracle=96.23%
+  4.4B v2s -> p2ft  (Gray, Pass-2 NMS)          : D@25=86.68 D@50=89.42 D@100=90.70 D@400=93.62 D@1000=94.84 | C@1000=75.29
+  4.4C Tilt ±22.5° s>=48 (Gray, Pass-1 WBF)     : D@25=84.82 D@50=87.84 D@100=90.43 D@400=92.94 D@1000=94.20 | C@1000=75.47 | Oracle=97.66% (+0.75%!)
+  4.4C Tilt ±22.5° s>=48 (Gray, Pass-2 NMS)     : D@25=85.40 D@50=88.03 D@100=90.87 D@400=93.41 D@1000=94.55 | C@1000=75.63 | Oracle=96.89%
+  4.4A RGB MicroV2-S (344.2 KB INT8, exp/ only):
+    padB_18 Pass-1 / Pass-2                     : D@100=88.76/89.40 D@400=89.58/90.00 D@1000=89.85/90.08 | C@1000=72.21/71.96
+    padC_18 Pass-1 (NMS)                        : D@25=86.42 D@50=88.65 D@100=90.60 D@400=93.44 D@1000=94.68 | C@1000=75.61
+    padC_18 Pass-1 (WBF)                        : D@25=86.46 D@50=88.38 D@100=90.62 D@400=93.48 D@1000=94.74 | C@1000=75.65
+    padC_18 Pass-2 (NMS)                        : D@25=86.93 D@50=89.11 D@100=91.18 D@400=94.08 D@1000=95.20 | C@1000=75.74
+    padC_18 + Tilt Pass-2 (NMS)                 : D@25=85.86 D@50=88.38 D@100=91.01 D@400=94.14 D@1000=95.30 | C@1000=75.76 | Oracle=96.94%
+
+=== 4.6 OFFICIAL WIDER FACE val (3,226 images, 39,708 faces, minsize=16, grayscale Pure C11) ===
+  pico 2013 Baseline (facefinder_2013)         : Easy=46.77% | Medium=44.14% | Hard=24.62% |  30.95 ms/img (1c)
+  2026 Core v6 (core/facefinder, 210 KB)       : Easy=54.89% | Medium=50.57% | Hard=30.08% |  41.99 ms/img (1c)
+  2026 Core v6 + tools/picoreg.h               : Easy=56.59% | Medium=52.37% | Hard=32.43% |  42.50 ms/img (1c)
+  pico + Micro32S INT8 (48 KB, sparse)         : Easy=66.60% | Medium=62.89% | Hard=42.99% |  67.19 ms/img (1c)
+  pico + MicroV2-S INT8 (344 KB, sparse+P2)    : Easy=72.75% | Medium=67.63% | Hard=45.95% |  98.65 ms/img (1c)
+  pico + 2-Tier Micro32S->MicroV2-S + P2 (392K): Easy=77.69% | Medium=73.57% | Hard=53.69% | 150.96 ms/img (1c)
+  pico + Dense MicroV2-S + Pass-2 (344 KB)     : Easy=80.92% | Medium=76.80% | Hard=56.20% | 304.23 ms/img (1c)

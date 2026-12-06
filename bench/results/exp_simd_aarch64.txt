@@ -1,0 +1,52 @@
+=== 1. STRICT -std=c11 -Wall -Wextra -Wpedantic COMPILE CHECK (aarch64) ===
+All 4 object builds: 0 errors, 0 warnings!
+
+=== 2. ASan + UBSan CHECK (FDDB Fold 1 + 640x480 rot8) ===
+Speed:   total=6225.31 ms (find=6224.91 ms, cluster=0.40 ms) | 21.467 ms/img | 6.94 MP/s
+Speed:   total=5772.95 ms (find=5772.28 ms, cluster=0.66 ms) | 19.907 ms/img | 7.48 MP/s
+ASan + UBSan: CLEAN!
+
+=== 3. BIT-EXACTNESS CHECKS (aarch64) ===
+picornt_exact(NEON) vs picornt_original FDDB1: 100% BIT-EXACT
+picornt(NEON) vs picornt(NO_SIMD) FDDB1: 100% BIT-EXACT
+0d02eaac62a938459d46b985e0d6b53eac460a4f019f82498ade1e4df6f7b4d0  scratch/arm_f1.txt
+40e423579107a201d54cd4a86d26bf18ebf87f6c59d51ad8eabbd5826907adc7  scratch/arm_up.txt
+97d83bb5bc902cdb259cadd75971049c1257ff31b515d3436a54caca0211cb4c  scratch/arm_r8.txt
+b4132ac50ad2e504fa833fe0425f698c9a9af01d8c8e739d0806d9cc552f91e6  scratch/arm_ex_f1.txt
+
+=== 4. FULL 10-FOLD FDDB BENCHMARKS (aarch64 Apple Silicon) ===
+--- picornt_exact.c (NEON, facefinder) ---
+Speed:   total=3859.19 ms (find=3855.63 ms, cluster=3.57 ms) | 1.356 ms/img | 108.90 MP/s
+     400 |   72.0944% |   48.1347% |    3.915
+    1000 |   73.9315% |   49.6428% |    1.866
+--- picornt.c (NO_SIMD, facefinder) ---
+Speed:   total=3416.05 ms (find=3414.05 ms, cluster=2.00 ms) | 1.201 ms/img | 123.03 MP/s
+     400 |   72.2878% |   47.9714% |    3.176
+    1000 |   74.3763% |   49.6182% |    1.125
+--- picornt.c (NEON, facefinder) ---
+Speed:   total=3319.93 ms (find=3317.96 ms, cluster=1.97 ms) | 1.167 ms/img | 126.59 MP/s
+     400 |   72.2878% |   47.9714% |    3.176
+    1000 |   74.3763% |   49.6182% |    1.125
+--- picornt.c (NEON, ff_a1_q01_m00) ---
+Speed:   total=3054.55 ms (find=3052.46 ms, cluster=2.09 ms) | 1.074 ms/img | 137.59 MP/s
+     400 |   72.3458% |   48.0135% |    3.163
+    1000 |   74.4924% |   49.7200% |    1.153
+--- picornt.c (NEON, p3_clean_cw_t3) ---
+Speed:   total=4637.88 ms (find=4632.32 ms, cluster=5.56 ms) | 1.630 ms/img | 90.61 MP/s
+     400 |   74.4537% |   49.9971% |    2.097
+    1000 |   76.8517% |   51.8403% |    0.751
+--- Multi-View (NEON, facefinder + p4_profile_left_fast) ---
+Speed:   total=8730.87 ms (frontal=3401.95 ms, profile_LR=5323.88 ms, cluster=4.81 ms, reg=0.23 ms) | 3.069 ms/img | 48.14 MP/s
+      50 |   71.8043% |   47.7416% |   12.139
+     100 |   74.4150% |   49.5533% |    7.995
+     400 |   78.1860% |   52.2855% |    3.789
+    1000 |   80.0039% |   53.6697% |    1.913
+
+=== 5. 640x480 SPEED (aarch64 Apple Silicon, min=100, s=1.2) ===
+picornt_exact(NEON) 640up :          0.189 ms/img | 1623.37 MP/s | 27.91 Mwin/s | raw_dets=463 | clustered_dets=109
+picornt_exact(NEON) 640r8 :          1.102 ms/img | 278.68 MP/s | 38.32 Mwin/s | raw_dets=641 | clustered_dets=174
+picornt(NO_SIMD)    640up :          0.125 ms/img | 2461.36 MP/s | 42.31 Mwin/s | raw_dets=373 | clustered_dets=86
+picornt(NEON)       640up :          0.117 ms/img | 2615.81 MP/s | 44.97 Mwin/s | raw_dets=373 | clustered_dets=86
+picornt(NO_SIMD)    640r8 :          0.703 ms/img | 436.83 MP/s | 60.06 Mwin/s | raw_dets=459 | clustered_dets=117
+picornt(NEON)       640r8 :          0.644 ms/img | 476.73 MP/s | 65.54 Mwin/s | raw_dets=459 | clustered_dets=117
+picornt(NEON) ff_a1 640up :          0.108 ms/img | 2855.25 MP/s | 49.09 Mwin/s | raw_dets=391 | clustered_dets=89

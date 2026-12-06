@@ -1,0 +1,212 @@
+================================================================================
+EXP 2.1 THRESHOLDED PIXEL COMPARISONS (I(p1) - I(p2) <= tau) — FULL BLIND EVAL
+================================================================================
+
+=== SECTION 1: FULL 10-FOLD BLIND FDDB (min=24, s=1.1, literal -DPICO_SOFT_BIAS=-15.0) ===
+--- FDDB [bench/cascades/facefinder] (v3) ---
+  PureC: Speed:   total=4436.46 ms (find=4434.09 ms, cluster=2.37 ms) | 1.559 ms/img | 94.73 MP/s
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=3902.97 ms (find=3900.61 ms, cluster=2.37 ms) | 1.372 ms/img | 107.68 MP/s
+      25 |   63.8755% |   41.9593% |   16.331
+      50 |   67.5305% |   44.3792% |   10.356
+     100 |   69.5997% |   45.8279% |    7.117
+     400 |   72.6552% |   48.1630% |    3.243
+    1000 |   74.7244% |   49.8103% |    1.314
+--- FDDB [exp/cascades/rf_p5fast_tree_then_leaf.bin] (v3) ---
+  PureC: Speed:   total=5506.13 ms (find=5502.29 ms, cluster=3.83 ms) | 1.935 ms/img | 76.33 MP/s
+Cascade: exp/cascades/rf_p5fast_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=4990.17 ms (find=4986.19 ms, cluster=3.98 ms) | 1.754 ms/img | 84.22 MP/s
+      25 |   68.0719% |   45.2204% |    5.803
+      50 |   69.7931% |   46.3944% |    4.286
+     100 |   72.5585% |   48.2287% |    2.862
+     400 |   76.0008% |   50.6604% |    1.013
+    1000 |   77.7606% |   52.0459% |    0.185
+--- FDDB [exp/cascades/rf_p3_tree_then_leaf.bin] (v3) ---
+  PureC: Speed:   total=9670.02 ms (find=9662.25 ms, cluster=7.77 ms) | 3.399 ms/img | 43.46 MP/s
+Cascade: exp/cascades/rf_p3_tree_then_leaf.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=9104.21 ms (find=9096.12 ms, cluster=8.09 ms) | 3.200 ms/img | 46.16 MP/s
+      25 |   66.7182% |   44.5795% |   15.711
+      50 |   70.8567% |   47.3776% |    9.824
+     100 |   73.1193% |   48.8978% |    6.869
+     400 |   77.4705% |   51.9710% |    2.663
+    1000 |   79.3270% |   53.3756% |    1.327
+--- FDDB [exp/cascades/p8_tau0_ctrl_v3.bin] (v3) ---
+  PureC: Speed:   total=5536.90 ms (find=5532.05 ms, cluster=4.85 ms) | 1.946 ms/img | 75.90 MP/s
+Cascade: exp/cascades/p8_tau0_ctrl_v3.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=5095.99 ms (find=5091.07 ms, cluster=4.92 ms) | 1.791 ms/img | 82.47 MP/s
+      25 |   63.2373% |   42.3343% |   14.143
+      50 |   67.2597% |   45.0434% |    8.761
+     100 |   70.0638% |   46.9374% |    5.598
+     400 |   74.7051% |   50.1693% |    1.890
+    1000 |   76.9677% |   51.8979% |    0.694
+--- FDDB [exp/cascades/p8_tau_dz.bin] (v5) ---
+  PureC: Speed:   total=4288.59 ms (find=4283.81 ms, cluster=4.79 ms) | 1.507 ms/img | 98.00 MP/s
+Cascade: exp/cascades/p8_tau_dz.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=3916.24 ms (find=3911.55 ms, cluster=4.69 ms) | 1.377 ms/img | 107.31 MP/s
+      25 |   68.1493% |   45.4407% |    8.716
+      50 |   70.4893% |   47.0168% |    5.837
+     100 |   72.3651% |   48.3227% |    3.624
+     400 |   75.8074% |   50.7497% |    1.067
+    1000 |   77.3932% |   51.9253% |    0.005
+--- FDDB [exp/cascades/p8_tau_gentle.bin] (v5) ---
+  PureC: Speed:   total=4146.56 ms (find=4141.89 ms, cluster=4.67 ms) | 1.457 ms/img | 101.35 MP/s
+Cascade: exp/cascades/p8_tau_gentle.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=3866.30 ms (find=3861.65 ms, cluster=4.65 ms) | 1.359 ms/img | 108.70 MP/s
+      25 |   70.5473% |   47.1117% |    6.821
+      50 |   72.3651% |   48.2974% |    4.806
+     100 |   73.8929% |   49.3492% |    2.989
+     400 |   76.4842% |   51.2139% |    0.793
+    1000 |   77.3738% |   51.8670% |    0.002
+--- FDDB [exp/cascades/p8_tau_wide.bin] (v5) ---
+  PureC: Speed:   total=4229.40 ms (find=4224.11 ms, cluster=5.29 ms) | 1.487 ms/img | 99.37 MP/s
+Cascade: exp/cascades/p8_tau_wide.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=4516.66 ms (find=4511.18 ms, cluster=5.48 ms) | 1.588 ms/img | 93.05 MP/s
+      25 |   70.3926% |   46.9489% |    7.496
+      50 |   72.6165% |   48.4132% |    4.594
+     100 |   74.1636% |   49.4707% |    3.153
+     400 |   76.9677% |   51.4627% |    0.993
+    1000 |   78.2634% |   52.3880% |    0.000
+--- FDDB [exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin] (v3) ---
+  PureC: Speed:   total=6685.43 ms (find=6678.77 ms, cluster=6.66 ms) | 2.350 ms/img | 62.86 MP/s
+Cascade: exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=5899.95 ms (find=5893.55 ms, cluster=6.40 ms) | 2.074 ms/img | 71.23 MP/s
+      25 |   64.7070% |   43.3943% |   17.776
+      50 |   68.4200% |   45.9036% |   12.081
+     100 |   71.0501% |   47.6919% |    8.087
+     400 |   75.9428% |   51.0701% |    2.878
+    1000 |   78.2054% |   52.7103% |    1.322
+--- FDDB [exp/cascades/rf_p8_tau_dz_tl.bin] (v5) ---
+  PureC: Speed:   total=4925.26 ms (find=4919.15 ms, cluster=6.11 ms) | 1.731 ms/img | 85.33 MP/s
+Cascade: exp/cascades/rf_p8_tau_dz_tl.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=4569.47 ms (find=4563.53 ms, cluster=5.94 ms) | 1.606 ms/img | 91.97 MP/s
+      25 |   69.2903% |   46.2496% |   11.194
+      50 |   71.4949% |   47.7147% |    7.851
+     100 |   73.4094% |   49.0423% |    5.129
+     400 |   76.8130% |   51.4247% |    1.739
+    1000 |   78.8242% |   52.9547% |    0.553
+--- FDDB [exp/cascades/rf_p8_tau_gentle_tl.bin] (v5) ---
+  PureC: Speed:   total=4749.96 ms (find=4743.73 ms, cluster=6.23 ms) | 1.670 ms/img | 88.48 MP/s
+Cascade: exp/cascades/rf_p8_tau_gentle_tl.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=4323.93 ms (find=4317.80 ms, cluster=6.13 ms) | 1.520 ms/img | 97.19 MP/s
+      25 |   70.6633% |   47.2675% |   10.533
+      50 |   73.1387% |   48.9192% |    7.007
+     100 |   74.7051% |   49.9650% |    4.667
+     400 |   77.4512% |   51.9513% |    1.726
+    1000 |   79.3077% |   53.3375% |    0.531
+
+=== SECTION 2: BLIND CALTECH test_1000 (min=24, s=1.1, literal thresholds, NEON) ===
+--- test_1000 [bench/cascades/facefinder] (v3) ---
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1304.15 ms (find=1303.38 ms, cluster=0.77 ms)
+  AP@0.50: 0.8694  (Rec@50FP=82.35%, Rec@100FP=85.13%, Rec@500FP=88.59%)
+  AP@0.30: 0.8812  (Rec@50FP=84.05%, Rec@100FP=86.42%, Rec@500FP=89.75%)
+--- test_1000 [exp/cascades/p8_tau0_ctrl_v3.bin] (v3) ---
+Cascade: exp/cascades/p8_tau0_ctrl_v3.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1580.31 ms (find=1578.78 ms, cluster=1.53 ms)
+  AP@0.50: 0.8505  (Rec@50FP=79.50%, Rec@100FP=82.96%, Rec@500FP=86.83%)
+  AP@0.30: 0.8609  (Rec@50FP=80.65%, Rec@100FP=83.64%, Rec@500FP=87.85%)
+--- test_1000 [exp/cascades/p8_tau_dz.bin] (v5) ---
+Cascade: exp/cascades/p8_tau_dz.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=1229.57 ms (find=1228.03 ms, cluster=1.54 ms)
+  AP@0.50: 0.8516  (Rec@50FP=79.84%, Rec@100FP=84.32%, Rec@500FP=86.42%)
+  AP@0.30: 0.8626  (Rec@50FP=80.92%, Rec@100FP=86.08%, Rec@500FP=87.44%)
+--- test_1000 [exp/cascades/p8_tau_gentle.bin] (v5) ---
+Cascade: exp/cascades/p8_tau_gentle.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=1164.16 ms (find=1162.67 ms, cluster=1.49 ms)
+  AP@0.50: 0.8545  (Rec@50FP=80.72%, Rec@100FP=85.27%, Rec@500FP=86.56%)
+  AP@0.30: 0.8650  (Rec@50FP=83.23%, Rec@100FP=86.90%, Rec@500FP=87.51%)
+--- test_1000 [exp/cascades/p8_tau_wide.bin] (v5) ---
+Cascade: exp/cascades/p8_tau_wide.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=1189.33 ms (find=1187.61 ms, cluster=1.72 ms)
+  AP@0.50: 0.8574  (Rec@50FP=81.94%, Rec@100FP=84.45%, Rec@500FP=86.90%)
+  AP@0.30: 0.8711  (Rec@50FP=84.05%, Rec@100FP=86.69%, Rec@500FP=88.19%)
+--- test_1000 [exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin] (v3) ---
+Cascade: exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin (239632 bytes, tdepth=6, ntrees=468)
+Speed:   total=1833.91 ms (find=1831.83 ms, cluster=2.08 ms)
+  AP@0.50: 0.8725  (Rec@50FP=80.04%, Rec@100FP=84.25%, Rec@500FP=88.73%)
+  AP@0.30: 0.8887  (Rec@50FP=81.74%, Rec@100FP=85.13%, Rec@500FP=90.50%)
+--- test_1000 [exp/cascades/rf_p8_tau_dz_tl.bin] (v5) ---
+Cascade: exp/cascades/rf_p8_tau_dz_tl.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=1372.26 ms (find=1370.32 ms, cluster=1.94 ms)
+  AP@0.50: 0.8788  (Rec@50FP=80.99%, Rec@100FP=85.61%, Rec@500FP=89.48%)
+  AP@0.30: 0.8912  (Rec@50FP=82.48%, Rec@100FP=87.17%, Rec@500FP=90.63%)
+--- test_1000 [exp/cascades/rf_p8_tau_gentle_tl.bin] (v5) ---
+Cascade: exp/cascades/rf_p8_tau_gentle_tl.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=1376.35 ms (find=1374.28 ms, cluster=2.07 ms)
+  AP@0.50: 0.8852  (Rec@50FP=82.69%, Rec@100FP=86.76%, Rec@500FP=89.95%)
+  AP@0.30: 0.8970  (Rec@50FP=84.45%, Rec@100FP=87.98%, Rec@500FP=91.04%)
+
+=== SECTION 3: 640x480 SPEED (min=100, s=1.2, stride=0.1, repeats=20 up / 10 rot8, 50 imgs) ===
+--- 640x480 [bench/cascades/facefinder] (v3) ---
+  Up   PureC: 2088.21 MP/s | 35.90 Mwin/s | raw_dets=233 | clustered_dets=48
+  Up   NEON : 2321.80 MP/s | 39.91 Mwin/s | raw_dets=233 | clustered_dets=48
+  Rot8 PureC: 371.05 MP/s | 51.01 Mwin/s | raw_dets=298 | clustered_dets=72
+  Rot8 NEON : 415.80 MP/s | 57.16 Mwin/s | raw_dets=298 | clustered_dets=72
+--- 640x480 [exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin] (v3) ---
+  Up   PureC: 1445.14 MP/s | 24.85 Mwin/s | raw_dets=718 | clustered_dets=64
+  Up   NEON : 1712.09 MP/s | 29.45 Mwin/s | raw_dets=718 | clustered_dets=64
+  Rot8 PureC: 247.84 MP/s | 34.09 Mwin/s | raw_dets=1178 | clustered_dets=145
+  Rot8 NEON : 279.62 MP/s | 38.47 Mwin/s | raw_dets=1178 | clustered_dets=145
+--- 640x480 [exp/cascades/rf_p8_tau_dz_tl.bin] (v5) ---
+  Up   PureC: 1547.49 MP/s | 26.62 Mwin/s | raw_dets=726 | clustered_dets=64
+  Up   NEON : 1553.58 MP/s | 26.73 Mwin/s | raw_dets=726 | clustered_dets=64
+  Rot8 PureC: 263.01 MP/s | 36.18 Mwin/s | raw_dets=1194 | clustered_dets=134
+  Rot8 NEON : 280.01 MP/s | 38.52 Mwin/s | raw_dets=1194 | clustered_dets=134
+--- 640x480 [exp/cascades/rf_p8_tau_gentle_tl.bin] (v5) ---
+  Up   PureC: 1578.16 MP/s | 27.15 Mwin/s | raw_dets=703 | clustered_dets=60
+  Up   NEON : 1624.28 MP/s | 27.93 Mwin/s | raw_dets=703 | clustered_dets=60
+  Rot8 PureC: 268.84 MP/s | 36.98 Mwin/s | raw_dets=1128 | clustered_dets=123
+  Rot8 NEON : 275.84 MP/s | 37.94 Mwin/s | raw_dets=1128 | clustered_dets=123
+
+
+=== SECTION 1B & 2B: rf_p8_tau_wide_tl (v5) on FDDB & Caltech test_1000 ===
+--- FDDB [exp/cascades/rf_p8_tau_wide_tl.bin] (v5) ---
+  PureC: Speed:   total=4831.32 ms (find=4824.93 ms, cluster=6.38 ms) | 1.698 ms/img | 86.99 MP/s
+Cascade: exp/cascades/rf_p8_tau_wide_tl.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=4415.30 ms (find=4408.98 ms, cluster=6.32 ms) | 1.552 ms/img | 95.18 MP/s
+      25 |   71.5142% |   47.7315% |    9.635
+      50 |   73.5061% |   49.0481% |    6.310
+     100 |   74.9952% |   50.0592% |    4.348
+     400 |   78.0700% |   52.2312% |    1.654
+    1000 |   79.8685% |   53.5476% |    0.495
+--- test_1000 [exp/cascades/rf_p8_tau_wide_tl.bin] (v5) ---
+Cascade: exp/cascades/rf_p8_tau_wide_tl.bin (269588 bytes, tdepth=6, ntrees=468)
+Speed:   total=1412.60 ms (find=1410.51 ms, cluster=2.09 ms)
+  AP@0.50: 0.8889  (Rec@50FP=82.82%, Rec@100FP=86.15%, Rec@500FP=90.43%)
+  AP@0.30: 0.9037  (Rec@50FP=84.93%, Rec@100FP=87.85%, Rec@500FP=91.85%)
+
+=== SECTION 4: SYNTHETIC LOW-CONTRAST STRESS TEST (caltech_test_1000, 0.50x and 0.35x contrast) ===
+--- Contrast scale 0.50x ---
+  [exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin] (v3)
+Speed:   total=1615.25 ms (find=1613.55 ms, cluster=1.70 ms)
+  AP@0.50: 0.8629  (Rec@50FP=80.99%, Rec@100FP=85.27%, Rec@500FP=87.92%)
+  AP@0.30: 0.8776  (Rec@50FP=82.28%, Rec@100FP=85.95%, Rec@500FP=89.41%)
+  [exp/cascades/rf_p8_tau_dz_tl.bin] (v5)
+Speed:   total=969.09 ms (find=968.27 ms, cluster=0.82 ms)
+  AP@0.50: 0.7810  (Rec@50FP=76.92%, Rec@100FP=78.89%, Rec@500FP=78.89%)
+  AP@0.30: 0.7867  (Rec@50FP=77.53%, Rec@100FP=79.43%, Rec@500FP=79.43%)
+  [exp/cascades/rf_p8_tau_gentle_tl.bin] (v5)
+Speed:   total=952.75 ms (find=952.04 ms, cluster=0.72 ms)
+  AP@0.50: 0.7227  (Rec@50FP=71.42%, Rec@100FP=72.91%, Rec@500FP=72.91%)
+  AP@0.30: 0.7278  (Rec@50FP=72.51%, Rec@100FP=73.39%, Rec@500FP=73.39%)
+  [exp/cascades/rf_p8_tau_wide_tl.bin] (v5)
+Speed:   total=956.82 ms (find=956.17 ms, cluster=0.65 ms)
+  AP@0.50: 0.6707  (Rec@50FP=66.26%, Rec@100FP=67.68%, Rec@500FP=67.68%)
+  AP@0.30: 0.6760  (Rec@50FP=67.68%, Rec@100FP=68.16%, Rec@500FP=68.16%)
+--- Contrast scale 0.35x ---
+  [exp/cascades/rf_p8_tau0_ctrl_tl_v3.bin] (v3)
+Speed:   total=1463.28 ms (find=1461.85 ms, cluster=1.43 ms)
+  AP@0.50: 0.8484  (Rec@50FP=79.90%, Rec@100FP=83.98%, Rec@500FP=86.29%)
+  AP@0.30: 0.8596  (Rec@50FP=81.19%, Rec@100FP=84.86%, Rec@500FP=87.37%)
+  [exp/cascades/rf_p8_tau_dz_tl.bin] (v5)
+Speed:   total=825.05 ms (find=824.72 ms, cluster=0.33 ms)
+  AP@0.50: 0.5791  (Rec@50FP=58.32%, Rec@100FP=58.32%, Rec@500FP=58.32%)
+  AP@0.30: 0.5823  (Rec@50FP=58.59%, Rec@100FP=58.59%, Rec@500FP=58.59%)
+  [exp/cascades/rf_p8_tau_gentle_tl.bin] (v5)
+Speed:   total=841.64 ms (find=841.42 ms, cluster=0.22 ms)
+  AP@0.50: 0.4578  (Rec@50FP=46.03%, Rec@100FP=46.03%, Rec@500FP=46.03%)
+  AP@0.30: 0.4584  (Rec@50FP=46.10%, Rec@100FP=46.10%, Rec@500FP=46.10%)
+  [exp/cascades/rf_p8_tau_wide_tl.bin] (v5)
+Speed:   total=785.90 ms (find=785.73 ms, cluster=0.17 ms)
+  AP@0.50: 0.3781  (Rec@50FP=38.09%, Rec@100FP=38.09%, Rec@500FP=38.09%)
+  AP@0.30: 0.3803  (Rec@50FP=38.29%, Rec@100FP=38.29%, Rec@500FP=38.29%)

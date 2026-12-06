@@ -1,0 +1,7 @@
+=== PICO BENCHMARK ===
+Cascade: bench/cascades/facefinder (239632 bytes, tdepth=6, ntrees=468)
+Dataset: 100 images (30.72 MP), preload=0.08 s [resized 640x480]
+Params:  minsize=100.0 maxsize=0.0 scale=1.20 stride=0.10 angles=8 cluster=1 repeats=5
+Speed:   total=120.18 ms (find=120.15 ms, cluster=0.03 ms)
+         1.202 ms/img | 255.62 MP/s | 35.14 Mwin/s | raw_dets=641 | clustered_dets=174
+Memory:  peak_rss=34068 KB

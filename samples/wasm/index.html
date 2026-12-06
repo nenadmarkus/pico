@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>pico 2026 — Standalone WebAssembly Live Face Detector</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 20px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+  .sub { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
+  .pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #1e293b;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .engines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .eng-card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+  .eng-card:hover { background: #162033; }
+  .eng-card.active-core { border-color: var(--blue); background: #13203a; }
+  .eng-card.active-cnn  { border-color: var(--emerald); background: #0f2922; }
+  .eng-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .eng-title { font-weight: 700; font-size: 0.98rem; }
+  .eng-badge {
+    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+  }
+  .active-core .eng-badge { background: rgba(59,130,246,0.22); color: #93c5fd; }
+  .active-cnn  .eng-badge { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+  .eng-desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .stage-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: #0f172a;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #293548; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: #2563eb; }
+  .btn.danger { background: #7f1d1d; border-color: #991b1b; color: #fecaca; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .spacer { flex: 1; }
+  .status-txt { font-size: 0.79rem; color: var(--muted); }
+
+  .canvas-box {
+    position: relative;
+    background: #020617;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .canvas-box.dragover { outline: 2px dashed var(--emerald); outline-offset: -8px; }
+  canvas { display: block; max-width: 100%; height: auto; }
+  .placeholder {
+    position: absolute;
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    background: #0f172a;
+  }
+  .hud-item { padding: 9px 12px; border-right: 1px solid var(--border); }
+  .hud-item:last-child { border-right: none; }
+  .hud-lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .hud-val { font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+  .side-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 15px;
+  }
+  .side-card h2 { font-size: 0.92rem; margin: 0 0 12px; color: #e2e8f0; }
+  .ctrl { margin-bottom: 12px; }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--blue); }
+  .ctrl select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.82rem;
+  }
+  .chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.81rem;
+    color: #cbd5e1;
+    margin-bottom: 9px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  .note {
+    font-size: 0.76rem;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .note code { color: #93c5fd; font-size: 0.74rem; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>pico 2026 — Standalone WebAssembly Face Detector</h1>
+      <p class="sub">Zero JS frameworks &middot; Zero WASI shims &middot; 100% local client-side inference &middot; Two cleanly separated WASM modules</p>
+    </div>
+    <span class="pill" id="simd-pill">WASM Ready</span>
+  </header>
+
+  <section class="engines">
+    <button class="eng-card active-core" id="btn-eng-core" type="button">
+      <div class="eng-top">
+        <span class="eng-title">⚡ Ultrafast — Pure pico</span>
+        <span class="eng-badge">pico_core.wasm (~18 KB)</span>
+      </div>
+      <div class="eng-desc">
+        Only loads <code>pico_core.wasm</code> + <code>facefinder</code> (205 KB) + optional <code>picoreg</code> (99 KB). Zero CNN weights. Ideal for 500&ndash;1,300+ FPS / low-power devices.
+      </div>
+    </button>
+    <button class="eng-card" id="btn-eng-cnn" type="button">
+      <div class="eng-top">
+        <span class="eng-title">🎯 Fast &amp; Accurate — pico + INT8 Micro-CNN</span>
+        <span class="eng-badge">pico_cnn.wasm (~59 KB SIMD128)</span>
+      </div>
+      <div class="eng-desc">
+        Loads <code>pico_cnn.wasm</code> + Stage-2 INT8 <code>.pcnn</code> (48 KB <code>Micro32S</code> or 344 KB <code>MicroV2-S</code>). Up to 93.9% FDDB (beats MTCNN) at 115&ndash;870 FPS in WASM.
+      </div>
+    </button>
+  </section>
+
+  <section class="main-grid">
+    <div class="stage-card">
+      <div class="toolbar">
+        <button class="btn primary" id="btn-cam" type="button">Start Webcam</button>
+        <button class="btn danger hidden" id="btn-stop" type="button">Stop</button>
+        <button class="btn" id="btn-flip" type="button" title="Mirror webcam view">Mirror: On</button>
+        <label class="btn" style="display:inline-block;">
+          Open Photo
+          <input id="file-in" type="file" accept="image/*" style="display:none;" />
+        </label>
+        <span class="spacer"></span>
+        <span class="status-txt" id="status-txt">Loading pico_core.wasm...</span>
+      </div>
+
+      <div class="canvas-box" id="drop-zone">
+        <canvas id="view" width="640" height="480"></canvas>
+        <div class="placeholder" id="placeholder">
+          Click <strong>Start Webcam</strong> or drag &amp; drop any photo here.<br />
+          <span style="font-size:0.78rem;opacity:0.8;">All pixels stay on your device — nothing is uploaded.</span>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-item">
+          <div class="hud-lbl">Detect Latency</div>
+          <div class="hud-val" id="hud-ms">—</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-lbl">Throughput</div>
+          <div class="hud-val" id="hud-fps">—</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-lbl">Faces</div>
+          <div class="hud-val" id="hud-faces">0</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-lbl">Loaded Payload</div>
+          <div class="hud-val" id="hud-size">—</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side-card">
+      <h2 id="ctrl-title">Pure pico Controls</h2>
+
+      <!-- Engine 1 (Ultrafast Pure pico) controls -->
+      <div id="panel-core">
+        <div class="ctrl">
+          <label><span>Score Threshold (q)</span><strong id="val-core-thr">3.0</strong></label>
+          <input id="in-core-thr" type="range" min="0.5" max="15.0" step="0.5" value="3.0" />
+        </div>
+        <label class="chk"><input id="in-core-reg" type="checkbox" checked /> Tighten boxes with <code>tools/picoreg.h</code> (+99 KB)</label>
+        <label class="chk"><input id="in-core-mem" type="checkbox" checked /> Temporal 5-frame smoothing (<code>update_memory</code>)</label>
+      </div>
+
+      <!-- Engine 2 (Fast & Accurate pico + CNN) controls -->
+      <div id="panel-cnn" class="hidden">
+        <div class="ctrl">
+          <label><span>Stage-2 INT8 Preset</span></label>
+          <select id="in-cnn-mode">
+            <option value="fast">Fast — Micro32S (+48 KB, 87.9% FDDB)</option>
+            <option value="balanced" selected>Balanced — MicroV2-S + Pass-2 (+344 KB, 89.5% FDDB)</option>
+            <option value="accurate">Accurate — 2-Tier Micro32S→V2-S (+392 KB, 93.9% FDDB)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Score Threshold (logit)</span><strong id="val-cnn-thr">0.5</strong></label>
+          <input id="in-cnn-thr" type="range" min="-2.0" max="6.0" step="0.25" value="0.5" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Shared scanner controls -->
+      <div class="ctrl">
+        <label><span>Min Face Size (px)</span><strong id="val-minsize">48</strong></label>
+        <input id="in-minsize" type="range" min="20" max="160" step="4" value="48" />
+      </div>
+      <div class="ctrl">
+        <label><span>Scale Pyramid Step</span></label>
+        <select id="in-scale">
+          <option value="1.10">1.10 (Higher recall — dense)</option>
+          <option value="1.15" selected>1.15 (Balanced webcam)</option>
+          <option value="1.20">1.20 (Maximum FPS)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Webcam Resolution</span></label>
+        <select id="in-res">
+          <option value="640x480" selected>640 &times; 480 (Recommended)</option>
+          <option value="1280x720">1280 &times; 720 (HD)</option>
+        </select>
+      </div>
+
+      <div class="note">
+        <strong>Clean separation:</strong> Switching engines dynamically instantiates only the chosen <code>.wasm</code> module. Serve from repo root via <code>python3 -m http.server 8080</code> and open <code>/samples/wasm/</code>.
+      </div>
+    </aside>
+  </section>
+</div>
+
+<video id="cam-vid" playsinline muted style="display:none;"></video>
+<canvas id="work-cvs" style="display:none;"></canvas>
+
+<script type="module">
+import { PicoCoreDetector } from "./pico_core.js";
+import { PicoCnnDetector } from "./pico_cnn.js";
+
+const $ = (id) => document.getElementById(id);
+const viewCvs = $("view");
+const viewCtx = viewCvs.getContext("2d");
+const workCvs = $("work-cvs");
+const workCtx = workCvs.getContext("2d", { willReadFrequently: true });
+const video   = $("cam-vid");
+
+const state = {
+  engine: "core", // "core" | "cnn"
+  coreDet: null,
+  cnnDet: null,
+  stream: null,
+  rafId: null,
+  mirror: true,
+  lastImage: null,
+  emaMs: 0,
+};
+
+function setStatus(msg) { $("status-txt").textContent = msg; }
+
+function updatePayloadHud() {
+  if (state.engine === "core" && state.coreDet) {
+    const s = state.coreDet.sizes;
+    const useReg = $("in-core-reg").checked;
+    const tot = s.wasmBytes + s.cascadeBytes + (useReg ? s.regBytes : 0);
+    $("hud-size").textContent = `${(tot / 1024).toFixed(0)} KB`;
+  } else if (state.engine === "cnn" && state.cnnDet) {
+    const s = state.cnnDet.sizes;
+    const tot = s.wasmBytes + s.cascadeBytes + s.cnnBytes;
+    $("hud-size").textContent = `${(tot / 1024).toFixed(0)} KB`;
+  }
+}
+
+async function ensureEngine(eng) {
+  state.engine = eng;
+  $("btn-eng-core").className = "eng-card" + (eng === "core" ? " active-core" : "");
+  $("btn-eng-cnn").className  = "eng-card" + (eng === "cnn"  ? " active-cnn"  : "");
+  $("panel-core").classList.toggle("hidden", eng !== "core");
+  $("panel-cnn").classList.toggle("hidden", eng !== "cnn");
+  $("ctrl-title").textContent = eng === "core" ? "Pure pico Controls" : "pico + Micro-CNN Controls";
+  state.emaMs = 0;
+
+  if (eng === "core") {
+    if (!state.coreDet) {
+      setStatus("Loading pico_core.wasm + facefinder...");
+      state.coreDet = await PicoCoreDetector.load();
+    }
+    state.coreDet.resetMemory();
+    setStatus("Ready — pico_core.wasm (pure C11 trees)");
+  } else {
+    const mode = $("in-cnn-mode").value;
+    if (!state.cnnDet) {
+      setStatus(`Loading pico_cnn.wasm (SIMD128) + ${mode}...`);
+      state.cnnDet = await PicoCnnDetector.load({ mode, maxW: 640, maxH: 480 });
+    } else if (state.cnnDet.mode !== mode) {
+      setStatus(`Switching Micro-CNN preset to ${mode}...`);
+      await state.cnnDet.setMode(mode, workCvs.width || 640, workCvs.height || 480);
+    }
+    setStatus(`Ready — pico_cnn.wasm (${mode})`);
+  }
+  updatePayloadHud();
+  if (!state.stream && state.lastImage) runOnStillImage(state.lastImage);
+}
+
+function drawDetections(dets, w, h, mirrored) {
+  const color = state.engine === "core"
+    ? "#3b82f6"
+    : ($("in-cnn-mode").value === "fast" ? "#f59e0b" : "#10b981");
+
+  viewCtx.lineWidth = Math.max(2, Math.round(w / 260));
+  viewCtx.font = `700 ${Math.max(12, Math.round(w / 48))}px -apple-system, BlinkMacSystemFont, sans-serif`;
+
+  for (const d of dets) {
+    const x = mirrored ? (w - d.x - d.w) : d.x;
+    viewCtx.strokeStyle = color;
+    viewCtx.strokeRect(x, d.y, d.w, d.h);
+
+    const lbl = state.engine === "core" ? `q ${d.score.toFixed(1)}` : `${d.score.toFixed(2)}`;
+    const tw = viewCtx.measureText(lbl).width + 10;
+    const th = 19;
+    const ly = d.y - th >= 0 ? d.y - th : d.y;
+    viewCtx.fillStyle = color;
+    viewCtx.fillRect(x, ly, tw, th);
+    viewCtx.fillStyle = "#ffffff";
+    viewCtx.fillText(lbl, x + 5, ly + 14);
+  }
+}
+
+function runDetectOnCurrentWorkCanvas(isVideo) {
+  const w = workCvs.width, h = workCvs.height;
+  const imgData = workCtx.getImageData(0, 0, w, h);
+  const minsize = Number($("in-minsize").value);
+  const scalefactor = Number($("in-scale").value);
+
+  const t0 = performance.now();
+  let dets = [];
+  if (state.engine === "core" && state.coreDet) {
+    dets = state.coreDet.detectRGBA(imgData.data, w, h, {
+      minsize,
+      scalefactor,
+      stridefactor: 0.1,
+      thr: Number($("in-core-thr").value),
+      useReg: $("in-core-reg").checked,
+      useMemory: isVideo && $("in-core-mem").checked,
+    });
+  } else if (state.engine === "cnn" && state.cnnDet) {
+    dets = state.cnnDet.detectRGBA(imgData.data, w, h, {
+      minsize,
+      scalefactor,
+      minScore: Number($("in-cnn-thr").value),
+    });
+  }
+  const dt = performance.now() - t0;
+  state.emaMs = state.emaMs ? (0.8 * state.emaMs + 0.2 * dt) : dt;
+
+  $("hud-ms").textContent = `${state.emaMs.toFixed(2)} ms`;
+  $("hud-fps").textContent = state.emaMs > 0.01 ? `${Math.round(1000 / state.emaMs)} FPS` : "—";
+  $("hud-faces").textContent = String(dets.length);
+  return dets;
+}
+
+function loopWebcam() {
+  if (!state.stream) return;
+  if (video.readyState >= 2 && video.videoWidth > 0) {
+    const w = Math.min(video.videoWidth, 1280);
+    const h = Math.min(video.videoHeight, 720);
+    if (viewCvs.width !== w || viewCvs.height !== h) {
+      viewCvs.width = workCvs.width = w;
+      viewCvs.height = workCvs.height = h;
+    }
+    workCtx.drawImage(video, 0, 0, w, h);
+    const dets = runDetectOnCurrentWorkCanvas(true);
+
+    viewCtx.save();
+    if (state.mirror) {
+      viewCtx.translate(w, 0);
+      viewCtx.scale(-1, 1);
+    }
+    viewCtx.drawImage(video, 0, 0, w, h);
+    viewCtx.restore();
+    drawDetections(dets, w, h, state.mirror);
+  }
+  state.rafId = requestAnimationFrame(loopWebcam);
+}
+
+async function startWebcam() {
+  stopWebcam();
+  const [rw, rh] = $("in-res").value.split("x").map(Number);
+  try {
+    setStatus("Requesting webcam access...");
+    state.stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: { ideal: rw }, height: { ideal: rh }, facingMode: "user" },
+      audio: false,
+    });
+    video.srcObject = state.stream;
+    await video.play();
+    $("placeholder").classList.add("hidden");
+    $("btn-cam").classList.add("hidden");
+    $("btn-stop").classList.remove("hidden");
+    if (state.coreDet) state.coreDet.resetMemory();
+    state.emaMs = 0;
+    setStatus(`Webcam active (${video.videoWidth}x${video.videoHeight})`);
+    loopWebcam();
+  } catch (err) {
+    setStatus(`Webcam error: ${err.message}`);
+  }
+}
+
+function stopWebcam() {
+  if (state.rafId) cancelAnimationFrame(state.rafId);
+  state.rafId = null;
+  if (state.stream) {
+    state.stream.getTracks().forEach((t) => t.stop());
+    state.stream = null;
+  }
+  $("btn-cam").classList.remove("hidden");
+  $("btn-stop").classList.add("hidden");
+}
+
+function runOnStillImage(img) {
+  stopWebcam();
+  state.lastImage = img;
+  $("placeholder").classList.add("hidden");
+  const scale = Math.min(1, 1280 / img.naturalWidth, 720 / img.naturalHeight);
+  const w = Math.max(32, Math.round(img.naturalWidth * scale));
+  const h = Math.max(32, Math.round(img.naturalHeight * scale));
+  viewCvs.width = workCvs.width = w;
+  viewCvs.height = workCvs.height = h;
+  workCtx.drawImage(img, 0, 0, w, h);
+  viewCtx.drawImage(img, 0, 0, w, h);
+  state.emaMs = 0;
+  const dets = runDetectOnCurrentWorkCanvas(false);
+  drawDetections(dets, w, h, false);
+  setStatus(`Photo ${w}x${h} — ${dets.length} face(s)`);
+}
+
+function handleFile(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => { URL.revokeObjectURL(url); runOnStillImage(img); };
+  img.src = url;
+}
+
+// Wire UI events
+$("btn-eng-core").onclick = () => ensureEngine("core");
+$("btn-eng-cnn").onclick  = () => ensureEngine("cnn");
+$("btn-cam").onclick      = () => startWebcam();
+$("btn-stop").onclick     = () => { stopWebcam(); setStatus("Webcam stopped"); };
+$("btn-flip").onclick     = () => {
+  state.mirror = !state.mirror;
+  $("btn-flip").textContent = `Mirror: ${state.mirror ? "On" : "Off"}`;
+};
+$("file-in").onchange = (e) => handleFile(e.target.files[0]);
+
+const dz = $("drop-zone");
+dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("dragover"); };
+dz.ondragleave = () => dz.classList.remove("dragover");
+dz.ondrop = (e) => {
+  e.preventDefault(); dz.classList.remove("dragover");
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+};
+
+$("in-cnn-mode").onchange = () => ensureEngine("cnn");
+$("in-core-thr").oninput  = () => { $("val-core-thr").textContent = Number($("in-core-thr").value).toFixed(1); if (!state.stream && state.lastImage) runOnStillImage(state.lastImage); };
+$("in-cnn-thr").oninput   = () => { $("val-cnn-thr").textContent  = Number($("in-cnn-thr").value).toFixed(2);  if (!state.stream && state.lastImage) runOnStillImage(state.lastImage); };
+$("in-minsize").oninput   = () => { $("val-minsize").textContent  = $("in-minsize").value; if (!state.stream && state.lastImage) runOnStillImage(state.lastImage); };
+$("in-core-reg").onchange = () => { updatePayloadHud(); if (!state.stream && state.lastImage) runOnStillImage(state.lastImage); };
+$("in-scale").onchange    = () => { if (!state.stream && state.lastImage) runOnStillImage(state.lastImage); };
+$("in-res").onchange      = () => { if (state.stream) startWebcam(); };
+
+// Detect WASM SIMD128 support cleanly (12-byte minimal v128.const probe)
+const hasSimd = WebAssembly.validate(new Uint8Array([
+  0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
+]));
+$("simd-pill").textContent = hasSimd ? "WASM SIMD128 ✓" : "WASM (No SIMD128)";
+
+// Boot default ultrafast engine
+ensureEngine("core").catch((err) => setStatus(`Init error: ${err.message}`));
+</script>
+</body>
+</html>

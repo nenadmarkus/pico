@@ -1,0 +1,39 @@
+# Exp 4.1 v4 — Compact Pure-C-Ready Micro-CNN Pareto Sweep (Blind 10-Fold FDDB)
+# Date: 2026-12-05
+# All micro-CNNs use ONLY Conv3x3, Depthwise Conv3x3, Pointwise Conv1x1, ReLU, foldable BN, GAP, Linear.
+# Trained with online KD from stage2_r48_best.pt (9.16M) + 2-round OHEM on 1.46M mined Stage-1 proposals.
+# Per-channel symmetric INT8 BN-folded weight quantization evaluated directly (zero quantization loss!).
+
+=== MODEL BUDGETS (Post-BN-Folding, Single Crop, TTA=0) ===
+Micro24XS : 24x24 |  21,917 params ( 21.4 KB int8) | 0.23M MACs/crop | Val INT8 AUC=0.9761 mIoU=0.7647
+Micro32S  : 32x32 |  43,237 params ( 42.2 KB int8) | 0.80M MACs/crop | Val INT8 AUC=0.9876 mIoU=0.8069
+Micro48M  : 48x48 | 146,021 params (142.6 KB int8) | 3.69M MACs/crop | Val INT8 AUC=0.9919 mIoU=0.8239 (BN1d box-head fix)
+Micro48L  : 48x48 | 361,221 params (352.8 KB int8) | 8.08M MACs/crop | Val INT8 AUC=0.9944 mIoU=0.8330
+Teacher48 : 48x48 | 9.16M   params (~36 MB fp32)   | ~160M MACs/crop | Val FP32 AUC=0.9974 mIoU=0.8552
+
+=== SPARSE STAGE-1: padB (core/facefinder loose + pad 0.18, 5.6 props/img, TTA=0, INT8 BN-Folded) ===
+Micro24XS ( 21.4 KB,  1.3M MAC/img): D@25=76.48 D@50=78.44 D@100=80.22 D@400=83.95 D@1000=85.75 | C@100=62.95 C@400=65.80 C@1000=67.29 | Oracle D=87.70
+Micro32S  ( 42.2 KB,  4.5M MAC/img): D@25=80.43 D@50=82.92 D@100=84.61 D@400=86.71 D@1000=87.87 | C@100=67.26 C@400=68.94 C@1000=69.88 | Oracle D=88.69
+Micro48M  (142.6 KB, 20.7M MAC/img): D@25=84.18 D@50=85.71 D@100=86.81 D@400=88.22 D@1000=88.80 | C@100=69.04 C@400=70.18 C@1000=70.69 | Oracle D=89.13
+Micro48L  (352.8 KB, 45.2M MAC/img): D@25=84.37 D@50=86.40 D@100=87.43 D@400=88.55 D@1000=89.04 | C@100=69.75 C@400=70.64 C@1000=71.07 | Oracle D=89.38
+Teacher48 (9.16M FP32, TTA=1)      : D@25=85.88 D@50=87.97 D@100=88.78 D@400=89.42 D@1000=89.62 | C@100=71.95 C@400=72.47 C@1000=72.70 | Oracle D=89.75
+
+=== DENSE STAGE-1: padC250 (core/facefinder nt=240 + pad 0.18 + Peak-NMS, 107.8 props/img, TTA=0, INT8) ===
+Micro24XS ( 21.4 KB,  24.8M MAC/img): D@25=72.08 D@50=74.82 D@100=77.82 D@400=82.61 D@1000=85.13 | C@100=61.07 C@400=64.77 C@1000=66.79 | Oracle D=91.51
+Micro32S  ( 42.2 KB,  86.2M MAC/img): D@25=79.95 D@50=82.46 D@100=84.95 D@400=87.82 D@1000=89.63 | C@100=67.31 C@400=69.64 C@1000=71.09 | Oracle D=93.95
+Micro48M  (142.6 KB, 397.8M MAC/img): D@25=83.64 D@50=85.98 D@100=87.76 D@400=90.83 D@1000=91.97 | C@100=69.64 C@400=71.96 C@1000=72.89 | Oracle D=95.05
+Micro48L  (352.8 KB, 871.0M MAC/img): D@25=82.83 D@50=86.48 D@100=88.94 D@400=91.90 D@1000=93.02 | C@100=70.79 C@400=73.04 C@1000=73.90 | Oracle D=95.44
+Teacher48 (9.16M FP32, TTA=0)       : D@25=84.49 D@50=87.51 D@100=90.21 D@400=93.81 D@1000=94.99 | C@100=72.90 C@400=75.58 C@1000=76.43 | Oracle D=96.65
+
+=== 2-TIER PURE-C INT8 CASCADES ON padC250 (Stage-2A Pruner -> Stage-2B Verifier, TTA=0) ===
+Micro24XS(-2.5)->Micro48M (164 KB, 21.3/img, 103.3M MAC/img): D@25=83.45 D@50=85.69 D@100=87.49 D@400=90.21 D@1000=91.22 | C@100=69.42 C@400=71.46 C@1000=72.28
+Micro24XS(-3.5)->Micro48M (164 KB, 41.4/img, 177.6M MAC/img): D@25=83.56 D@50=85.84 D@100=87.68 D@400=90.64 D@1000=91.78 | C@100=69.58 C@400=71.79 C@1000=72.72
+Micro32S(-2.5)->Micro48L  (395 KB, 14.3/img, 201.6M MAC/img): D@25=82.85 D@50=86.58 D@100=88.78 D@400=91.39 D@1000=92.42 | C@100=70.66 C@400=72.65 C@1000=73.45
+Micro32S(-3.5)->Micro48L  (395 KB, 25.7/img, 294.0M MAC/img): D@25=82.83 D@50=86.48 D@100=88.92 D@400=91.72 D@1000=92.88 | C@100=70.77 C@400=72.91 C@1000=73.79
+Micro32S(-2.5)->Teacher48 (14.3/img to Teacher, 7.5x pruned): D@25=86.00 D@50=88.03 D@100=90.33 D@400=93.60 D@1000=94.12 | C@100=73.00 C@400=75.41 C@1000=75.83
+
+Saved INT8 Pareto ROC curves:
+  bench/results/roc/exp41_padB_micro32s_int8_eqell_{DiscROC,ContROC}.txt
+  bench/results/roc/exp41_padB_micro48m_int8_eqell_{DiscROC,ContROC}.txt
+  bench/results/roc/exp41_cas32_48l_int8_eqell_{DiscROC,ContROC}.txt
+  bench/results/roc/exp41_padC250_micro48l_int8_eqell_{DiscROC,ContROC}.txt

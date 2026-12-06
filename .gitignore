@@ -1,0 +1,27 @@
+# Compiled native binaries
+/core/picolrn
+/tools/picorefit
+/tools/picoreg_train
+/tools/pico_detect
+/bench/bench_pico
+/bench/bench_fddb
+/bench/eval_wider_val
+*.o
+*.so
+*.dylib
+*.exe
+
+# Datasets & large generated training artifacts
+/datasets/
+/exp/data/
+/exp/cascades/
+/exp/models/
+*.pack
+*.pt
+*.pth
+
+# Local / OS / editor artifacts
+.DS_Store
+__pycache__/
+*.pyc
+/tmp/

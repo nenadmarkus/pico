@@ -1,0 +1,35 @@
+# Exp 4.1 v3 — Border Replicate-Padding (--pad-frac 0.18) + Pass-2 Iterative Crop-and-Refine (Blind 10-Fold FDDB)
+# Date: 2026-12-05
+# Zero retraining: reuses exact stage2_r48_best.pt (9.16M params, 48x48 gray) + unmodified core/facefinder (core/ untouched).
+
+=== STAGE-1 BORDER REPLICATE-PADDING (--pad-frac 0.18, Raw Square Oracle) ===
+Regime A (core/facefinder default, min=24, s=1.10):
+  Unpadded : find= 5.09 s | 2.2/img | pure-pico D@100=75.69 D@1000=80.10 | Oracle D=81.49%
+  Pad 0.18 : find= 7.57 s | 2.4/img | pure-pico D@100=77.01 D@1000=81.96 (+1.86%) | Oracle D=83.10% (+1.61%)
+Regime B (core/facefinder loose thr=-1.5, min=20, s=1.10):
+  Unpadded : find= 8.47 s | 5.2/img | Oracle D=85.21%
+  Pad 0.18 : find=12.24 s | 5.6/img | Oracle D=87.41% (+2.20%)
+Regime C-PeakNMS (core/facefinder nt=240, thr=-2.0, min=18, s=1.08, Peak-NMS 0.50):
+  Unpadded (top_k=120) : find=12.33 s |  89.2/img | Oracle D=91.86%
+  Pad 0.18 (top_k=120) : find=18.28 s |  94.9/img | Oracle D=94.78% (+2.92%)
+  Pad 0.18 (top_k=250) : find=17.78 s | 107.8/img | Oracle D=95.26% (+3.40%)
+
+=== PASS-1 PADDED + STAGE2RESNET48 (Direct 4-D Eq-Ellipse, NMS 0.40/IoM 0.60) ===
+padA    (2.4/img, TTA=1, qb=0.00): D@25=83.89 D@50=84.12 D@100=84.18 D@400=84.28 D@1000=84.36 | C@100=68.48 C@400=68.60 C@1000=68.71 | Oracle D=84.37 C=68.77
+padB    (5.6/img, TTA=1, qb=0.00): D@25=85.88 D@50=87.97 D@100=88.78 D@400=89.42 D@1000=89.62 | C@100=71.95 C@400=72.47 C@1000=72.70 | Oracle D=89.75 C=73.05
+padC250 (107.8/img, TTA=1, qb=0.10): D@25=86.15 D@50=88.49 D@100=90.85 D@400=94.31 D@1000=95.05 | C@100=73.46 C@400=75.99 C@1000=76.56 | Oracle D=96.83 C=78.32
+padC250 (107.8/img, TTA=0, qb=0.10): D@25=84.49 D@50=87.51 D@100=90.21 D@400=93.81 D@1000=94.99 | C@100=72.90 C@400=75.58 C@1000=76.43 | Oracle D=96.65 C=78.20
+
+=== PASS-2 ITERATIVE CROP-AND-REFINE (re-crop only logit1 >= -3.5 after NMS 0.50/0.70) ===
+padB Pass-2 (+1.81 crops/img, 2.15 s GPU):
+  Pass-2 box + Pass-1 score (use-cnn=0) : D@25=86.04 D@50=88.01 D@100=88.82 D@400=89.56 D@1000=89.63 | C@100=71.95 C@400=72.51 C@1000=72.58
+  Pass-2 box + 2-pass ens (qb=1.0)      : D@25=86.33 D@50=88.40 D@100=89.25 D@400=89.62 D@1000=89.63 | C@100=72.26 C@400=72.55 C@1000=72.58
+padC250 Pass-2 (+5.70 crops/img, 6.18 s GPU):
+  Pass-2 box + Pass-1 score (use-cnn=0) : D@25=86.21 D@50=88.57 D@100=90.97 D@400=94.39 D@1000=95.13 | C@100=73.57 C@400=76.09 C@1000=76.66
+  Pass-2 box + 2-pass ens (qb=2.0)      : D@25=85.75 D@50=88.76 D@100=90.74 D@400=94.39 D@1000=95.40 | C@100=73.38 C@400=76.10 C@1000=76.84
+  Pass-2 box + 2-pass ens (qb=1.0)      : D@25=85.17 D@50=88.34 D@100=90.47 D@400=94.47 D@1000=95.53 | C@100=73.14 C@400=76.15 C@1000=76.94
+  Pass-2 box + 2-pass ens (qb=0.5)      : D@25=83.66 D@50=87.08 D@100=89.94 D@400=94.51 D@1000=95.51 | C@100=72.73 C@400=76.18 C@1000=76.96
+
+Saved official ROC curves:
+  bench/results/roc/exp41_padB_p2_s2r48_eqell_{DiscROC,ContROC}.txt
+  bench/results/roc/exp41_padC250_p2_s2r48_eqell_{DiscROC,ContROC}.txt

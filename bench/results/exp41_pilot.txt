@@ -1,0 +1,46 @@
+# Exp 4.1 Pilot — Stage-1 pico Proposals + Stage-2 Existing FaceTeacherCNN (UMass 10-Fold FDDB)
+# Date: 2026-12-04
+# Protocol: Strictly blind 10-fold FDDB (2,845 images, 5,171 faces), zero FDDB training exposure.
+# Stage-1: core/facefinder (209.7 KB v6 int16) via exp/fddb_stage1_propose (Pure C11, single-thread)
+# Stage-2: Cached FaceTeacherCNN from Exp 1.9/1.10 (teacher_best.pt, 5.34M params, 48x48 gray, 1.25x span)
+# Optional post-reg: tools/facefinder.reg (101.8 KB, equal-area ellipse)
+
+=== STAGE-1 PROPOSAL REGIMES (Speed, Proposals/Img, Raw Square Oracle Ceiling) ===
+Regime A (core/facefinder default: nt=468, thr=0.0, min=24, s=1.10):
+  find=5091.7 ms | clus=6.2 ms | props=6382 (2.2/img) | Stage-1 D@25/50/100/400/1000 = 71.71 / 73.95 / 75.69 / 78.61 / 80.10% | Oracle D=81.49% C=54.71%
+Regime B (core/facefinder loose: nt=468, thr=-1.5 @18, min=20, s=1.10):
+  find=8467.7 ms | clus=11.5 ms | props=14714 (5.2/img) | Stage-1 D@25/50/100/400/1000 = 68.88 / 72.48 / 75.13 / 79.31 / 81.45% | Oracle D=85.21% C=58.01%
+Regime D (core/facefinder fast-loose: nt=240, thr=-1.5 @40, min=20, s=1.10):
+  find=7187.8 ms | clus=161.2 ms | props=103216 (36.3/img) | Stage-1 Oracle D=88.63% C=62.12%
+Regime E (core/facefinder fast-loose: nt=180, thr=-1.0 @30, min=20, s=1.10):
+  find=6923.0 ms | clus=246.9 ms | props=125371 (44.1/img) | Stage-1 Oracle D=88.61% C=62.35%
+Regime C (core/facefinder very-loose: nt=240, thr=-2.0 @18, min=18, s=1.08):
+  find=12132.7 ms | clus=489.7 ms | props=182812 (64.3/img) | Stage-1 Oracle D=90.08% C=63.01%
+Regime F (Frontal loose + prof_v6 loose L/R: min=20, s=1.10):
+  find=31359.7 ms | clus=52.8 ms | props=64258 (22.6/img) | Stage-1 Oracle D=88.07% C=60.80%
+Regime G (Frontal loose +/-20deg + prof_v6 loose L/R: min=20, s=1.10):
+  find=50416.3 ms | clus=125.7 ms | props=93953 (33.0/img) | Stage-1 Oracle D=88.88% C=61.87%
+Regime H (Regime C + prof_v6 default L/R: min=18, s=1.08):
+  find=42360.4 ms | clus=589.1 ms | props=203568 (71.6/img) | Stage-1 Oracle D=90.70% C=63.40%
+
+=== STAGE-2 CNN EVALUATION (FaceTeacherCNN, teacher_best.pt) ===
+[Regime A: 2.2 props/img, 5.09 s Stage-1, 0.94 s GPU TTA=1]
+  CNN logit only (rect)                          : D@25=74.12 D@50=78.57 D@100=80.51 D@400=81.36 D@1000=81.45 | C@100=53.76 C@400=54.46 C@1000=54.60 | Oracle D=81.49
+  CNN logit + box_head + NMS 0.45 (rect)         : D@25=78.48 D@50=80.60 D@100=81.28 D@400=81.74 D@1000=81.82 | C@100=53.51 C@400=53.91 C@1000=54.04 | Oracle D=81.84
+  CNN logit + picoreg + NMS 0.45 (eq-ell)        : D@25=73.80 D@50=78.40 D@100=80.49 D@400=81.36 D@1000=81.43 | C@100=62.93 C@400=63.65 C@1000=63.80 | Oracle D=81.47 C=63.88
+  CNN logit + box + picoreg + NMS 0.45 (eq-ell)  : D@25=77.47 D@50=80.60 D@100=81.47 D@400=81.88 D@1000=81.98 | C@100=64.13 C@400=64.51 C@1000=64.64 | Oracle D=82.02 C=64.73
+
+[Regime B: 5.2 props/img, 8.47 s Stage-1, 1.05 s GPU TTA=0 / 1.77 s GPU TTA=1]
+  CNN logit only (rect)                          : D@25=70.88 D@50=77.57 D@100=81.45 D@400=84.14 D@1000=84.82 | C@100=54.64 C@400=56.63 C@1000=57.23 | Oracle D=85.21
+  CNN logit + box_head + NMS 0.45 (rect)         : D@25=78.24 D@50=81.57 D@100=83.45 D@400=84.95 D@1000=85.55 | C@100=55.02 C@400=56.18 C@1000=56.73 | Oracle D=85.90
+  CNN logit + box + picoreg + NMS 0.45 (eq-ell)  : D@25=76.83 D@50=81.32 D@100=83.27 D@400=84.90 D@1000=85.55 | C@100=65.40 C@400=66.74 C@1000=67.34 | Oracle D=85.98 C=68.04
+  CNN logit + box + picoreg (TTA=0, eq-ell)      : D@25=73.95 D@50=79.60 D@100=82.48 D@400=84.70 D@1000=85.36 | C@100=64.79 C@400=66.60 C@1000=67.17 | Oracle D=85.90 C=67.99
+  CNN logit + box + picoreg + NMS0.35/IoM0.55    : D@25=77.74 D@50=82.29 D@100=83.83 D@400=85.11 D@1000=85.50 | C@100=65.90 C@400=66.94 C@1000=67.36 | Oracle D=85.71 C=67.79
+  CNN + q-blend 0.25 + box + picoreg + NMS0.45   : D@25=79.48 D@50=81.55 D@100=83.58 D@400=85.07 D@1000=85.44 | C@100=65.65 C@400=66.84 C@1000=67.21 | Oracle D=85.96 C=68.03
+
+[Regime C: 64.3 props/img, 12.13 s Stage-1, 9.56 s GPU TTA=0 / 18.50 s GPU TTA=1]
+  CNN logit only + NMS 0.45 (rect)               : D@25=55.50 D@50=67.67 D@100=73.97 D@400=82.50 D@1000=84.99 | C@100=50.14 C@400=56.04 C@1000=57.96 | Oracle D=90.04
+  CNN logit + box_head + NMS 0.45 (rect)         : D@25=70.32 D@50=75.29 D@100=79.97 D@400=84.74 D@1000=86.75 | C@100=52.91 C@400=56.21 C@1000=57.68 | Oracle D=91.82
+  CNN logit + box_head + NMS 0.35/IoM 0.55 (rect): D@25=73.02 D@50=78.71 D@100=82.02 D@400=85.81 D@1000=87.18 | C@100=53.93 C@400=56.69 C@1000=58.04 | Oracle D=90.27
+  CNN logit + box + picoreg + NMS 0.30/IoM 0.50  : D@25=64.78 D@50=74.94 D@100=80.93 D@400=84.97 D@1000=86.33 | C@100=63.38 C@400=66.69 C@1000=67.82 | Oracle D=89.60 C=71.40
+  CNN logit + box + picoreg + NMS 0.45 (eq-ell)  : D@25=64.82 D@50=72.83 D@100=78.80 D@400=84.26 D@1000=86.11 | C@100=61.79 C@400=65.97 C@1000=67.58 | Oracle D=91.30 C=72.65

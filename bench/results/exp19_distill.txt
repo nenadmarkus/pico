@@ -1,0 +1,149 @@
+================================================================================
+EXP 1.9 OFFLINE TEACHER-CNN -> V6 TREE DISTILLATION — FULL BLIND EVAL (PureC)
+================================================================================
+
+=== SECTION 1: FULL 10-FOLD BLIND FDDB (min=24, s=1.1, core/picornt.c) ===
+--- FDDB [exp/cascades/p8_tau_gentle_cj_v6.bin] ---
+Cascade: exp/cascades/p8_tau_gentle_cj_v6.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4707.92 ms (find=4702.73 ms, cluster=5.20 ms) | 1.655 ms/img | 89.27 MP/s
+      25 |   70.5279% |   47.0760% |    8.570
+      50 |   72.7906% |   48.5645% |    5.238
+     100 |   74.6857% |   49.8220% |    3.178
+     400 |   77.7799% |   52.0541% |    1.042
+    1000 |   79.0369% |   53.0418% |    0.071
+--- FDDB [exp/cascades/p9_d19b_a50_T15.bin] ---
+Cascade: exp/cascades/p9_d19b_a50_T15.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4169.20 ms (find=4164.35 ms, cluster=4.84 ms) | 1.465 ms/img | 100.80 MP/s
+      25 |   70.0832% |   46.7875% |    7.743
+      50 |   72.9453% |   48.6552% |    4.252
+     100 |   74.8405% |   49.9573% |    2.842
+     400 |   77.7412% |   52.0287% |    0.865
+    1000 |   78.9209% |   52.9009% |    0.002
+--- FDDB [core/facefinder] ---
+Cascade: core/facefinder (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5303.44 ms (find=5297.06 ms, cluster=6.38 ms) | 1.864 ms/img | 79.24 MP/s
+      25 |   71.7076% |   47.8769% |   10.506
+      50 |   73.9509% |   49.3820% |    6.792
+     100 |   75.6914% |   50.5395% |    4.424
+     400 |   78.6115% |   52.6149% |    1.712
+    1000 |   80.1006% |   53.7661% |    0.572
+--- FDDB [exp/cascades/rf_d19a_purify_tl.bin] ---
+Cascade: exp/cascades/rf_d19a_purify_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5317.22 ms (find=5310.82 ms, cluster=6.41 ms) | 1.869 ms/img | 79.04 MP/s
+      25 |   71.4949% |   47.7606% |   10.869
+      50 |   73.8155% |   49.2888% |    6.916
+     100 |   75.7494% |   50.5732% |    4.411
+     400 |   78.6115% |   52.6118% |    1.716
+    1000 |   80.1586% |   53.8099% |    0.551
+--- FDDB [exp/cascades/rf_d19a_a35_T15_tl.bin] ---
+Cascade: exp/cascades/rf_d19a_a35_T15_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5424.85 ms (find=5418.37 ms, cluster=6.48 ms) | 1.907 ms/img | 77.47 MP/s
+      25 |   71.3595% |   47.6752% |   11.161
+      50 |   73.7575% |   49.2567% |    7.092
+     100 |   75.5947% |   50.4771% |    4.552
+     400 |   78.6308% |   52.6325% |    1.748
+    1000 |   80.1586% |   53.8039% |    0.589
+--- FDDB [exp/cascades/rf_d19a_a70_T20_tl.bin] ---
+Cascade: exp/cascades/rf_d19a_a70_T20_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5341.38 ms (find=5334.83 ms, cluster=6.55 ms) | 1.877 ms/img | 78.68 MP/s
+      25 |   71.4175% |   47.7304% |   11.443
+      50 |   73.7382% |   49.2633% |    7.292
+     100 |   75.3819% |   50.3950% |    4.877
+     400 |   78.5341% |   52.6198% |    1.895
+    1000 |   80.2746% |   53.9124% |    0.677
+--- FDDB [exp/cascades/rf_d19a_neg_a50_T15_tl.bin] ---
+Cascade: exp/cascades/rf_d19a_neg_a50_T15_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=5309.39 ms (find=5302.99 ms, cluster=6.40 ms) | 1.866 ms/img | 79.15 MP/s
+      25 |   71.4562% |   47.7310% |   11.047
+      50 |   73.7768% |   49.2553% |    7.040
+     100 |   75.6914% |   50.5394% |    4.442
+     400 |   78.6308% |   52.6250% |    1.735
+    1000 |   80.1779% |   53.8259% |    0.568
+--- FDDB [exp/cascades/rf_p9_d19b_std_tl.bin] ---
+Cascade: exp/cascades/rf_p9_d19b_std_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4804.05 ms (find=4798.16 ms, cluster=5.90 ms) | 1.689 ms/img | 87.48 MP/s
+      25 |   71.3595% |   47.6386% |    8.785
+      50 |   73.7768% |   49.2600% |    5.536
+     100 |   75.7494% |   50.5992% |    3.543
+     400 |   78.4955% |   52.5147% |    1.311
+    1000 |   80.2553% |   53.8516% |    0.366
+--- FDDB [exp/cascades/rf_p9_d19b_dist_tl.bin] ---
+Cascade: exp/cascades/rf_p9_d19b_dist_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=4859.65 ms (find=4853.56 ms, cluster=6.09 ms) | 1.708 ms/img | 86.48 MP/s
+      25 |   71.5142% |   47.7470% |    8.878
+      50 |   73.6608% |   49.1651% |    5.928
+     100 |   75.7300% |   50.5752% |    3.725
+     400 |   78.5341% |   52.5413% |    1.372
+    1000 |   80.1973% |   53.8258% |    0.420
+
+=== SECTION 2: BLIND CALTECH test_1000 (min=24, s=1.1, core/picornt.c) ===
+--- Caltech [exp/cascades/p8_tau_gentle_cj_v6.bin] ---
+Cascade: exp/cascades/p8_tau_gentle_cj_v6.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1424.94 ms (find=1423.27 ms, cluster=1.67 ms)
+  AP@0.50: 0.8571  (Rec@50FP=79.90%, Rec@100FP=84.79%, Rec@500FP=87.03%)
+  AP@0.30: 0.8735  (Rec@50FP=84.05%, Rec@100FP=86.42%, Rec@500FP=88.59%)
+--- Caltech [exp/cascades/p9_d19b_a50_T15.bin] ---
+Cascade: exp/cascades/p9_d19b_a50_T15.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1228.90 ms (find=1227.25 ms, cluster=1.65 ms)
+  AP@0.50: 0.8683  (Rec@50FP=82.55%, Rec@100FP=86.22%, Rec@500FP=88.26%)
+  AP@0.30: 0.8792  (Rec@50FP=85.34%, Rec@100FP=87.78%, Rec@500FP=89.27%)
+--- Caltech [core/facefinder] ---
+Cascade: core/facefinder (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1592.81 ms (find=1590.75 ms, cluster=2.07 ms)
+  AP@0.50: 0.8833  (Rec@50FP=81.53%, Rec@100FP=86.69%, Rec@500FP=89.88%)
+  AP@0.30: 0.8976  (Rec@50FP=85.61%, Rec@100FP=87.85%, Rec@500FP=91.24%)
+--- Caltech [exp/cascades/rf_d19a_a70_T20_tl.bin] ---
+Cascade: exp/cascades/rf_d19a_a70_T20_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1595.21 ms (find=1593.09 ms, cluster=2.13 ms)
+  AP@0.50: 0.8856  (Rec@50FP=81.47%, Rec@100FP=86.56%, Rec@500FP=90.22%)
+  AP@0.30: 0.8999  (Rec@50FP=85.13%, Rec@100FP=87.85%, Rec@500FP=91.58%)
+--- Caltech [exp/cascades/rf_p9_d19b_std_tl.bin] ---
+Cascade: exp/cascades/rf_p9_d19b_std_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1397.87 ms (find=1395.90 ms, cluster=1.97 ms)
+  AP@0.50: 0.8929  (Rec@50FP=83.91%, Rec@100FP=87.98%, Rec@500FP=90.90%)
+  AP@0.30: 0.9074  (Rec@50FP=86.15%, Rec@100FP=89.14%, Rec@500FP=92.33%)
+--- Caltech [exp/cascades/rf_p9_d19b_dist_tl.bin] ---
+Cascade: exp/cascades/rf_p9_d19b_dist_tl.bin (209688 bytes, tdepth=6, ntrees=468)
+Speed:   total=1412.18 ms (find=1410.16 ms, cluster=2.02 ms)
+  AP@0.50: 0.8926  (Rec@50FP=83.64%, Rec@100FP=87.85%, Rec@500FP=90.90%)
+  AP@0.30: 0.9077  (Rec@50FP=86.42%, Rec@100FP=89.27%, Rec@500FP=92.40%)
+
+=== SECTION 3: 640x480 SPEED (min=100, s=1.2, repeats=20 up / 10 rot8, 50 imgs) ===
+--- 640x480 [core/facefinder] ---
+  Up  : 0.183 ms/img | 1680.74 MP/s | 28.90 Mwin/s | raw_dets=556 | clustered_dets=49
+  Rot8: 1.121 ms/img | 274.15 MP/s | 37.71 Mwin/s | raw_dets=983 | clustered_dets=113
+--- 640x480 [exp/cascades/rf_p9_d19b_std_tl.bin] ---
+  Up  : 0.176 ms/img | 1747.06 MP/s | 30.04 Mwin/s | raw_dets=499 | clustered_dets=51
+  Rot8: 1.098 ms/img | 279.85 MP/s | 38.48 Mwin/s | raw_dets=807 | clustered_dets=93
+--- 640x480 [exp/cascades/rf_p9_d19b_dist_tl.bin] ---
+  Up  : 0.178 ms/img | 1726.40 MP/s | 29.69 Mwin/s | raw_dets=505 | clustered_dets=52
+  Rot8: 1.089 ms/img | 282.01 MP/s | 38.78 Mwin/s | raw_dets=820 | clustered_dets=95
+EXP 1.9 BLIND EVAL COMPLETE
+
+=== SECTION 4: SYNTHETIC LOW-CONTRAST STRESS TEST (caltech_test_1000, 0.50x & 0.35x, PureC) ===
+--- Contrast 0.50x ---
+  [core/facefinder]
+Speed:   total=1242.20 ms (find=1240.79 ms, cluster=1.42 ms)
+  AP@0.50: 0.8493  (Rec@50FP=80.31%, Rec@100FP=83.37%, Rec@500FP=86.08%)
+  AP@0.30: 0.8588  (Rec@50FP=81.33%, Rec@100FP=84.73%, Rec@500FP=86.97%)
+  [exp/cascades/rf_p9_d19b_std_tl.bin]
+Speed:   total=999.99 ms (find=998.62 ms, cluster=1.37 ms)
+  AP@0.50: 0.8534  (Rec@50FP=81.40%, Rec@100FP=84.93%, Rec@500FP=86.49%)
+  AP@0.30: 0.8663  (Rec@50FP=82.89%, Rec@100FP=86.63%, Rec@500FP=87.71%)
+  [exp/cascades/rf_p9_d19b_dist_tl.bin]
+Speed:   total=1026.22 ms (find=1024.75 ms, cluster=1.47 ms)
+  AP@0.50: 0.8526  (Rec@50FP=81.19%, Rec@100FP=85.13%, Rec@500FP=86.42%)
+  AP@0.30: 0.8668  (Rec@50FP=82.89%, Rec@100FP=87.10%, Rec@500FP=87.78%)
+--- Contrast 0.35x ---
+  [core/facefinder]
+Speed:   total=1080.42 ms (find=1079.53 ms, cluster=0.89 ms)
+  AP@0.50: 0.7916  (Rec@50FP=75.90%, Rec@100FP=79.36%, Rec@500FP=80.04%)
+  AP@0.30: 0.8009  (Rec@50FP=77.33%, Rec@100FP=80.31%, Rec@500FP=80.92%)
+  [exp/cascades/rf_p9_d19b_std_tl.bin]
+Speed:   total=819.52 ms (find=818.64 ms, cluster=0.88 ms)
+  AP@0.50: 0.7822  (Rec@50FP=76.10%, Rec@100FP=78.89%, Rec@500FP=79.09%)
+  AP@0.30: 0.7949  (Rec@50FP=77.94%, Rec@100FP=80.31%, Rec@500FP=80.31%)
+  [exp/cascades/rf_p9_d19b_dist_tl.bin]
+Speed:   total=827.11 ms (find=826.20 ms, cluster=0.92 ms)
+  AP@0.50: 0.7852  (Rec@50FP=75.83%, Rec@100FP=78.95%, Rec@500FP=79.43%)
+  AP@0.30: 0.7986  (Rec@50FP=77.87%, Rec@100FP=80.72%, Rec@500FP=80.72%)
